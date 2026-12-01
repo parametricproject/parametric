@@ -8,4 +8,4 @@ From a trusted connected device obtain the status file and detached signature. C
 
 Admission reflects the last authenticated disposition received for a specific edition. It gives no continuous vulnerability clearance. Area B decides each governed operation independently, with the existing Ask/Block and independent approval requirements. Security maintenance is best effort. Consumer registration, subscriptions and mandatory online verification are unnecessary for offline operation.
 
-FreeCAD is deferred from this distribution pending remediation of dependency findings. Its affected runtime and dependencies are excluded. The designated fallback reporting address is parametricprojecthq@gmail.com. Official issuance and verification of reporting and backup acknowledgement remain pending.
+FreeCAD is deferred from this distribution pending remediation of dependency findings. Its affected runtime and dependencies are excluded. The designated fallback reporting address is parametricprojecthq@gmail.com. Genesis revision 1 has been issued. Publication requires owner confirmation of a monitored private reporting route and independent delivery of trust pins.
