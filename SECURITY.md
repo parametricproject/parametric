@@ -1,6 +1,8 @@
 # Security reporting and offline admission
 
-The designated primary route, pending enablement and human acknowledgement testing, is **Security → Advisories → Report a vulnerability** on parametricproject/parametric. Share the affected edition, product receipt, runtime configuration and a short redacted description. Keep credentials and confidential documents out of reports. The designated channel for signed updates is GitHub Releases. [Report privately](https://github.com/parametricproject/parametric/security/advisories/new) · [Public advisories](https://github.com/parametricproject/parametric/security/advisories) · [Releases](https://github.com/parametricproject/parametric/releases)
+For private vulnerability reports, email parametricprojecthq@gmail.com. The project owner monitors this mailbox. Include the affected edition, receipt and a short redacted description. Obtain official software and signed security updates from [GitHub Releases](https://github.com/parametricproject/parametric/releases).
+
+Establish that parametricprojecthq@gmail.com belongs to Parametric Project independently of GitHub and the downloaded files, for example through a previously verified contact. Write a new message to that verified address and request the official public-key fingerprint, release archive and inventory SHA-256 digests, and current authenticated admission revision and digest. Compare the reply with the files before installation or import. If you cannot establish the address independently or the values differ, stop.
 
 A persistent admission has no scheduled renewal. A disconnected installation may continue to regard a previously admitted edition as eligible indefinitely if it never receives an authenticated withdrawal. Published information takes effect on that installation when the applicable signed snapshot is received and accepted. If you learn that an edition has been withdrawn, stop using it while arranging delivery. A finite exception ends at the exact signed deadline for that edition.
 
@@ -8,4 +10,4 @@ From a trusted connected device obtain the status file and detached signature. C
 
 Admission reflects the last authenticated disposition received for a specific edition. It gives no continuous vulnerability clearance. Area B decides each governed operation independently, with the existing Ask/Block and independent approval requirements. Security maintenance is best effort. Consumer registration, subscriptions and mandatory online verification are unnecessary for offline operation.
 
-FreeCAD is deferred from this distribution pending remediation of dependency findings. Its affected runtime and dependencies are excluded. The designated fallback reporting address is parametricprojecthq@gmail.com. Genesis revision 1 has been issued. Publication requires owner confirmation of a monitored private reporting route and independent delivery of trust pins.
+FreeCAD is deferred from this distribution pending remediation of dependency findings. Its affected runtime and dependencies are excluded. Genesis revision 1 has been issued.
