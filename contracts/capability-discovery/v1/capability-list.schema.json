@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parametric-platform:contracts:capability-discovery:v1:list",
+  "title": "Capability Discovery Response",
+  "type": "object",
+  "properties": {
+    "module_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:parametric-platform:contracts:capability-discovery:v1:capability"
+      }
+    },
+    "discovered_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "module_id",
+    "capabilities",
+    "discovered_at"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parametric-platform:area-d:assignment:v1",
+  "title": "Parametric Core Node Agent Assignment Declaration v1",
+  "description": "A proposed configuration declaration only; it does not establish authority, existence, runtime, or readiness.",
+  "type": "object",
+  "properties": {
+    "core_node_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Externally supplied exact opaque Core Node identifier. Area D does not allocate it."
+    },
+    "primary_agent": { "$ref": "#/$defs/agentDefinitionReference" },
+    "secondary_agent": { "$ref": "#/$defs/agentDefinitionReference" }
+  },
+  "required": ["core_node_id", "primary_agent"],
+  "additionalProperties": false,
+  "$defs": {
+    "agentDefinitionReference": {
+      "type": "object",
+      "properties": {
+        "agent_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "definition_version": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["agent_id", "definition_version"],
+      "additionalProperties": false
+    }
+  }
+}

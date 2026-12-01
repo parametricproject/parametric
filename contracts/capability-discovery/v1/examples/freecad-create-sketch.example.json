@@ -1,0 +1,26 @@
+{
+  "capability_id": "freecad.sketch.create",
+  "name": "Create Sketch",
+  "description": "Creates a sketch in a FreeCAD document.",
+  "version": "1.0.0",
+  "operation": "create_sketch",
+  "input_schema": {
+    "reference": "freecad.sketch.create.input.v1"
+  },
+  "output_schema": {
+    "reference": "freecad.sketch.create.output.v1"
+  },
+  "requirements": {
+    "application_context": true,
+    "document_required": true,
+    "human_approval": "policy_dependent"
+  },
+  "verification": {
+    "supported": true,
+    "methods": [
+      "object_existence",
+      "geometry_count",
+      "degrees_of_freedom"
+    ]
+  }
+}

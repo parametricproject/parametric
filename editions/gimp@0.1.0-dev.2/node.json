@@ -1,0 +1,34 @@
+{
+  "agent": {
+    "file": "areas/D-agent-definition/image-editor.package.json",
+    "identity": "image-editor@r2",
+    "sha256": "a1f073faf6e7e7a98f153b1a4fbc1d437f8bfd934b5fb40542bc01952d3bea07"
+  },
+  "application": {
+    "file": "areas/C-application-execution/gimp/module.package.json",
+    "identity": "gimp.typed-editing@0.1.1",
+    "sha256": "f5461032293ac7dca31681e5473182edb4af70207a03abeeaf78df4ab2789886"
+  },
+  "capabilities": [
+    "gimp.image.create",
+    "gimp.image.inspect",
+    "gimp.layer.create",
+    "gimp.layer.inspect",
+    "gimp.layer.fill_rectangle",
+    "gimp.image.capture",
+    "gimp.image.list"
+  ],
+  "context": null,
+  "contracts": "v1",
+  "engine_api": 1,
+  "format": 1,
+  "id": "gimp",
+  "images": [
+    "gimp.image.capture"
+  ],
+  "panel": {
+    "file": "areas/C-application-execution/gimp/qualification-panel.js",
+    "sha256": "011afbe0df950e6fcfdf9508687f7e57e61bc2bbc5e69d1f22cd54689641361c"
+  },
+  "version": "0.1.0-dev.2"
+}

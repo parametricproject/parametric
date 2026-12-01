@@ -1,0 +1,15 @@
+{
+  "name": "custom_local_qwen_vision",
+  "display_name": "Local Qwen vision trial",
+  "engine": "openai",
+  "base_url": "http://127.0.0.1:8081/v1/chat/completions",
+  "requires_auth": false,
+  "dynamic_models": false,
+  "models": [
+    {
+      "name": "qwen3.5-9b-vision",
+      "context_limit": 16384,
+      "supports_vision": true
+    }
+  ]
+}

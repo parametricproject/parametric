@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "engine_api": 1,
+  "kind": "agent",
+  "id": "image-editor",
+  "version": "r2",
+  "role": "primary",
+  "resources": [
+    {
+      "name": "definition",
+      "path": "definitions/image-editor/r2.json",
+      "sha256": "37c15f19dc55f14a287ccd534bb6a684377aa238c87df46f3a3e51607cf6631b"
+    },
+    {
+      "name": "instructions",
+      "path": "definitions/image-editor/instructions-r2.txt",
+      "sha256": "777b33beaffae4a506186f4609b405c07dddd00bca8007d6ee66b7f2a9e93f61"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "engine_api": 1,
+  "kind": "agent",
+  "id": "pcb-designer",
+  "version": "r1",
+  "role": "primary",
+  "resources": [
+    {
+      "name": "definition",
+      "path": "definitions/pcb-designer/r1.json",
+      "sha256": "d3e4af9e61fcdd96b3352554f24ffc51694bf0863553be1d77b376aac576dc37"
+    },
+    {
+      "name": "instructions",
+      "path": "definitions/pcb-designer/instructions.txt",
+      "sha256": "6a85b4009bff559b22e8d80fb5d7bc1895d0486c83c93f34e6c221dda58f6f48"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parametric-platform:contracts:execution-lifecycle:v1:status",
+  "title": "Execution Status",
+  "type": "object",
+  "properties": {
+    "operation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "submitted",
+        "accepted",
+        "rejected",
+        "validating",
+        "prepared",
+        "awaiting_approval",
+        "running",
+        "completed",
+        "failed",
+        "cancellation_requested",
+        "cancelled",
+        "timed_out",
+        "unknown"
+      ]
+    },
+    "progress": {
+      "type": "object",
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "percentage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "available"
+      ],
+      "additionalProperties": false
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "error": {
+      "oneOf": [
+        {
+          "$ref": "urn:parametric-platform:contracts:common:error"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "operation_id",
+    "status",
+    "updated_at"
+  ],
+  "additionalProperties": false
+}

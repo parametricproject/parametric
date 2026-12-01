@@ -1,0 +1,31 @@
+{
+  "agent": {
+    "file": "areas/D-agent-definition/pcb-designer.package.json",
+    "identity": "pcb-designer@r1",
+    "sha256": "758700509eef6cc4c21dce9bf963b5ac5999e118114e2c15d0ee9931c726fd10"
+  },
+  "application": {
+    "file": "areas/C-application-execution/kicad/module.package.json",
+    "identity": "kicad.typed-pcb-layout@0.1.0",
+    "sha256": "3e52844b9a037b84bed5f6ffc45983df99f9621cb0dc109b7bbdde358c583772"
+  },
+  "capabilities": [
+    "kicad.board.inspect",
+    "kicad.footprint.place",
+    "kicad.trace.route",
+    "kicad.board.capture"
+  ],
+  "context": null,
+  "contracts": "v1",
+  "engine_api": 1,
+  "format": 1,
+  "id": "kicad",
+  "images": [
+    "kicad.board.capture"
+  ],
+  "panel": {
+    "file": "areas/C-application-execution/kicad/qualification-panel.js",
+    "sha256": "2013dacf2ba5a31cbfb712321754e9822ef1d17db11c50668fd0ecf0c6279d46"
+  },
+  "version": "0.1.0-dev.2"
+}

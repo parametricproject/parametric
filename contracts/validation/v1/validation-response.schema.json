@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parametric-platform:contracts:validation:v1:response",
+  "title": "Validation Response",
+  "type": "object",
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:parametric-platform:contracts:common:error"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:parametric-platform:contracts:common:error"
+          }
+        }
+      },
+      "required": [
+        "valid",
+        "errors",
+        "warnings"
+      ],
+      "additionalProperties": false
+    },
+    "preparation": {
+      "type": "object",
+      "properties": {
+        "ready": {
+          "type": "boolean"
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "estimated_effects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "ready",
+        "requirements",
+        "estimated_effects"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "request_id",
+    "validation",
+    "preparation"
+  ],
+  "additionalProperties": false
+}

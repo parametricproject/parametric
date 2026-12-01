@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parametric-platform:contracts:module-registration:v1:manifest",
+  "title": "Application Execution Module Manifest",
+  "type": "object",
+  "properties": {
+    "module_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "module_type": {
+      "const": "application_execution"
+    },
+    "application": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "urn:parametric-platform:contracts:common:application-identity",
+      "title": "Application Identity",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "contract_support": {
+      "type": "object",
+      "properties": {
+        "module-registration": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^v\\d+$"
+          },
+          "uniqueItems": true
+        },
+        "capability-discovery": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^v\\d+$"
+          },
+          "uniqueItems": true
+        },
+        "application-context": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^v\\d+$"
+          },
+          "uniqueItems": true
+        },
+        "operation-request": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^v\\d+$"
+          },
+          "uniqueItems": true
+        },
+        "validation": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^v\\d+$"
+          },
+          "uniqueItems": true
+        },
+        "authorization": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^v\\d+$"
+          },
+          "uniqueItems": true
+        },
+        "execution-lifecycle": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^v\\d+$"
+          },
+          "uniqueItems": true
+        },
+        "execution-result": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^v\\d+$"
+          },
+          "uniqueItems": true
+        },
+        "verification": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^v\\d+$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "module-registration",
+        "capability-discovery",
+        "application-context",
+        "operation-request",
+        "validation",
+        "authorization",
+        "execution-lifecycle",
+        "execution-result",
+        "verification"
+      ],
+      "additionalProperties": false
+    },
+    "entrypoint": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "urn:parametric-platform:contracts:common:entrypoint",
+      "title": "Module Entrypoint",
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "local_adapter",
+            "http",
+            "unix_socket",
+            "mcp",
+            "other"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "type",
+        "reference"
+      ],
+      "additionalProperties": false
+    },
+    "health": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "available",
+            "unavailable",
+            "degraded"
+          ]
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "module_id",
+    "name",
+    "version",
+    "description",
+    "module_type",
+    "application",
+    "contract_support",
+    "entrypoint"
+  ],
+  "additionalProperties": false
+}

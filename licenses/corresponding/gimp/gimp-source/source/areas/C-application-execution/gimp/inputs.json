@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parametric:design:poc02:gimp:inputs:v1",
+  "$defs": {
+    "session": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "minLength": 36,
+      "maxLength": 36
+    },
+    "native_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "guard": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "minLength": 64,
+      "maxLength": 64
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-F]{6}$",
+      "minLength": 7,
+      "maxLength": 7
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 256
+    },
+    "coordinate": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "session",
+        "image_id",
+        "image_token"
+      ],
+      "properties": {
+        "session": {
+          "$ref": "#/$defs/session"
+        },
+        "image_id": {
+          "$ref": "#/$defs/native_id"
+        },
+        "image_token": {
+          "$ref": "#/$defs/session"
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image",
+        "layer_id",
+        "layer_token"
+      ],
+      "properties": {
+        "image": {
+          "$ref": "#/$defs/image"
+        },
+        "layer_id": {
+          "$ref": "#/$defs/native_id"
+        },
+        "layer_token": {
+          "$ref": "#/$defs/session"
+        }
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "y": {
+          "$ref": "#/$defs/coordinate"
+        }
+      }
+    },
+    "rect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "y": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "width": {
+          "$ref": "#/$defs/size"
+        },
+        "height": {
+          "$ref": "#/$defs/size"
+        }
+      }
+    },
+    "gimp.image.create": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "session",
+        "width",
+        "height",
+        "background"
+      ],
+      "properties": {
+        "session": {
+          "$ref": "#/$defs/session"
+        },
+        "width": {
+          "$ref": "#/$defs/size"
+        },
+        "height": {
+          "$ref": "#/$defs/size"
+        },
+        "background": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    },
+    "gimp.image.inspect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image"
+      ],
+      "properties": {
+        "image": {
+          "$ref": "#/$defs/image"
+        }
+      }
+    },
+    "gimp.layer.create": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image",
+        "expected_guard",
+        "name"
+      ],
+      "properties": {
+        "image": {
+          "$ref": "#/$defs/image"
+        },
+        "expected_guard": {
+          "$ref": "#/$defs/guard"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "not": {
+            "type": "string",
+            "pattern": "[^A-Za-z0-9 _-]"
+          }
+        }
+      }
+    },
+    "gimp.layer.inspect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layer",
+        "probes"
+      ],
+      "properties": {
+        "layer": {
+          "$ref": "#/$defs/layer"
+        },
+        "probes": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        }
+      }
+    },
+    "gimp.layer.fill_rectangle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layer",
+        "expected_guard",
+        "rect",
+        "color"
+      ],
+      "properties": {
+        "layer": {
+          "$ref": "#/$defs/layer"
+        },
+        "expected_guard": {
+          "$ref": "#/$defs/guard"
+        },
+        "rect": {
+          "$ref": "#/$defs/rect"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    },
+    "gimp.image.capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image",
+        "expected_guard"
+      ],
+      "properties": {
+        "image": {
+          "$ref": "#/$defs/image"
+        },
+        "expected_guard": {
+          "$ref": "#/$defs/guard"
+        }
+      }
+    },
+    "gimp.image.list": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "session"
+      ],
+      "properties": {
+        "session": {
+          "$ref": "#/$defs/session"
+        }
+      }
+    }
+  }
+}

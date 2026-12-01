@@ -1,0 +1,48 @@
+{
+  "module_id": "freecad.integration",
+  "name": "FreeCAD Integration",
+  "version": "1.0.0",
+  "description": "Reference execution module for FreeCAD.",
+  "module_type": "application_execution",
+  "application": {
+    "id": "freecad",
+    "name": "FreeCAD"
+  },
+  "contract_support": {
+    "module-registration": [
+      "v1"
+    ],
+    "capability-discovery": [
+      "v1"
+    ],
+    "application-context": [
+      "v1"
+    ],
+    "operation-request": [
+      "v1"
+    ],
+    "validation": [
+      "v1"
+    ],
+    "authorization": [
+      "v1"
+    ],
+    "execution-lifecycle": [
+      "v1"
+    ],
+    "execution-result": [
+      "v1"
+    ],
+    "verification": [
+      "v1"
+    ]
+  },
+  "entrypoint": {
+    "type": "local_adapter",
+    "reference": "implementation-defined"
+  },
+  "health": {
+    "status": "available",
+    "checked_at": "2026-11-17T18:00:00Z"
+  }
+}

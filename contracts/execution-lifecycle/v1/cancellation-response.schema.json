@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parametric-platform:contracts:execution-lifecycle:v1:cancel-response",
+  "title": "Cancellation Response",
+  "type": "object",
+  "properties": {
+    "operation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "accepted",
+        "pending",
+        "completed",
+        "unsupported",
+        "rejected"
+      ]
+    },
+    "message": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "operation_id",
+    "status"
+  ],
+  "additionalProperties": false
+}

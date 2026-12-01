@@ -1,0 +1,47 @@
+{
+  "compatibility": {
+    "bc_contracts": "v1",
+    "contract_tree": "7ed5bc60b947032711bdf77a6c6f2fee2373b8c7",
+    "engine_api": 1,
+    "engine_checkpoint": "f7c3b4d928afb20f7704f628d25ff1d3fa6edd0e"
+  },
+  "compatiblePredecessor": {
+    "compatibility": {
+      "bc_contracts": "v1",
+      "contract_tree": "7ed5bc60b947032711bdf77a6c6f2fee2373b8c7",
+      "engine_api": 1,
+      "engine_checkpoint": "65076fd0750360113e80e54bb48c73ba91741426"
+    },
+    "receipts": {
+      "gimp": "3621d87837175d7ad52d35ff6831a67fee456a2caca2140e017b8cda9bb1b3f8"
+    }
+  },
+  "engineModes": [
+    "native"
+  ],
+  "format": 1,
+  "incompatibleNodeReceipts": [
+    "3bb2f86ba0db69ae67b46e105cb883db31f34cc54028f1934bf41b2a4f327bde",
+    "ff89c6ac6443a5763914e5e214fefd7bd03f0d8f4dc493f350c7160a08a64da3"
+  ],
+  "reviewedNodeEditions": {
+    "kicad@0.1.0-dev.2": {
+      "compatibility": {
+        "bc_contracts": "v1",
+        "contract_tree": "7ed5bc60b947032711bdf77a6c6f2fee2373b8c7",
+        "engine_api": 1,
+        "engine_checkpoint": "838afb54f1f574563e0ee57c95ce65eb4dc536c5"
+      },
+      "receipt": "b8b26c8df8eb3b14ce707fe2a25c0a1832767b16ff82add2f18984a917922240"
+    },
+    "kicad@0.1.0-dev.3": {
+      "compatibility": {
+        "bc_contracts": "v1",
+        "contract_tree": "7ed5bc60b947032711bdf77a6c6f2fee2373b8c7",
+        "engine_api": 1,
+        "engine_checkpoint": "838afb54f1f574563e0ee57c95ce65eb4dc536c5"
+      },
+      "receipt": "477c4f7f47c3616434449de18752c43b0c94198ad56cb6c18fc639130a4b0166"
+    }
+  }
+}

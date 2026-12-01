@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parametric-platform:contracts:application-context:v1:response",
+  "title": "Application Context Response",
+  "type": "object",
+  "properties": {
+    "context_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "module_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "application": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "available",
+            "unavailable",
+            "busy",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "document": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "enum": [
+            "open",
+            "closed",
+            "modified",
+            "read_only",
+            "unknown"
+          ]
+        },
+        "modified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "document_id",
+        "name",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "context_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "stale_after": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "context_id",
+    "module_id",
+    "application",
+    "context_timestamp"
+  ],
+  "additionalProperties": false
+}

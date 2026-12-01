@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parametric-platform:area-d:agent-definition:v1",
+  "title": "Parametric Agent Definition v1",
+  "description": "Portable reusable agent definition. References are descriptive and do not grant execution permission.",
+  "type": "object",
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Exact identity scoped to an Area D catalog."
+    },
+    "definition_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Opaque immutable revision identifier; not interpreted as SemVer."
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2048
+    },
+    "behavior": {
+      "type": "object",
+      "properties": {
+        "instructions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000,
+          "description": "Portable behavior text. Do not include credentials; schema validation cannot detect every secret embedded in prose."
+        }
+      },
+      "required": ["instructions"],
+      "additionalProperties": false
+    },
+    "model_references": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 256,
+        "description": "Opaque provider-neutral preference/reference; no credential material."
+      }
+    },
+    "skill_references": {
+      "type": "array",
+      "maxItems": 128,
+      "items": { "$ref": "#/$defs/versionedReference" }
+    },
+    "knowledge_references": {
+      "type": "array",
+      "maxItems": 128,
+      "items": { "$ref": "#/$defs/versionedReference" }
+    },
+    "capability_interests": {
+      "type": "array",
+      "maxItems": 256,
+      "items": { "$ref": "#/$defs/capabilityIdentity" }
+    }
+  },
+  "required": ["agent_id", "definition_version"],
+  "additionalProperties": false,
+  "$defs": {
+    "versionedReference": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["id", "version"],
+      "additionalProperties": false
+    },
+    "capabilityIdentity": {
+      "type": "object",
+      "properties": {
+        "module_id": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "capability_id": { "type": "string", "minLength": 1, "maxLength": 256 }
+      },
+      "required": ["module_id", "capability_id"],
+      "additionalProperties": false
+    }
+  }
+}

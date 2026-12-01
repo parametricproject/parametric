@@ -1,0 +1,13 @@
+{
+  ".env": "0df6960433a28f4b92594b6784b28dc5a627b4cac1d0b7142511b9cb76870353",
+  "bin/pcbnew": "18d970f56eca2c527ffd3993b161b6bc340055129db14b394a77cb67d8bbfff9",
+  "bin/python3.11": "18d970f56eca2c527ffd3993b161b6bc340055129db14b394a77cb67d8bbfff9",
+  "bin/kicad-cli": "18d970f56eca2c527ffd3993b161b6bc340055129db14b394a77cb67d8bbfff9",
+  "shared/bin/pcbnew": "96a3222d926c4e7b7d96977267b169a6d8c3f72a2ec81608295a0378e058bbf0",
+  "shared/bin/python3.11": "9bee109da0dce17a7c9eeaca9f420cc6770a9fe143b9382d73bd22fe59b21a5f",
+  "shared/bin/kicad-cli": "6902ef333cbd492935c029819fec169c5cf1075b8acce9aeb52e686f37b3d485",
+  "shared/bin/_pcbnew.kiface": "fdd4b9e44f5453e0e32f3e5339eb972c39d7ada771c629191f16d20f70bb90bb",
+  "shared/lib/libpython3.11.so.1.0": "1807c7f3e431db25776966bc90c8762ad5ad473f75f935309584127eb89dabf1",
+  "shared/lib/python3.11/dist-packages/pcbnew.py": "ea478206d65acf0a22c39229f38beb20f5876d4658dae66982e354e35b46743e",
+  "share/kicad/footprints/Resistor_SMD.pretty/R_0805_2012Metric.kicad_mod": "f050b6a50cc7e6f86291fb7aa8f87b0d02255e21cfbddf291cdccc87e5889794"
+}

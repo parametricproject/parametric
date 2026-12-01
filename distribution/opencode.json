@@ -1,0 +1,71 @@
+{
+  "archive_sha256": "c825538ec471338dbfb66a494d88099e835805861f23fcc197bfce2f485fc757",
+  "members": [
+    {
+      "mode": 420,
+      "name": ".opencode/plugins/parametric-cordis.js",
+      "sha256": "f75be345138190c8a386545912f2938433843654f4a731e06274f8b4fd483e2d",
+      "source": ".opencode/plugins/parametric-cordis.js"
+    },
+    {
+      "mode": 420,
+      "name": "areas/A-ai-orchestration/engine-selection.js",
+      "sha256": "68b6ab58ff0cc8bd9eead0d42baf7e9b15feaf467db7e761db7eacc3fba53b94",
+      "source": "areas/A-ai-orchestration/engine-selection.js"
+    },
+    {
+      "mode": 420,
+      "name": "areas/A-ai-orchestration/opencode/capability-exposure.js",
+      "sha256": "f746a739b7fce38068323cdbbd69c936f9899758ce732644a78c861a5629e8c7",
+      "source": "areas/A-ai-orchestration/opencode/capability-exposure.js"
+    },
+    {
+      "mode": 420,
+      "name": "areas/A-ai-orchestration/opencode/cordis-native-approval-adapter.js",
+      "sha256": "b0859aa886d951945ad76ad4b0ee4093cf9929e92ba7766f37d0a95e4c753235",
+      "source": "areas/A-ai-orchestration/opencode/cordis-native-approval-adapter.js"
+    },
+    {
+      "mode": 420,
+      "name": "areas/A-ai-orchestration/opencode/engine-client.js",
+      "sha256": "016729fbe4a74881f2ff5b539cdd919b25417c7c0dd9647bfedb2d6178cdb283",
+      "source": "areas/A-ai-orchestration/opencode/engine-client.js"
+    },
+    {
+      "mode": 420,
+      "name": "areas/A-ai-orchestration/opencode/local-qwen-vision.json",
+      "sha256": "49c48aa49ccb47c4f692ba9b77f9dbab0481f6104100b2d9eaf4a8df6735d5bf",
+      "source": "areas/A-ai-orchestration/opencode/local-qwen-vision.json"
+    },
+    {
+      "mode": 420,
+      "name": "areas/A-ai-orchestration/opencode/parametric-cordis-plugin.js",
+      "sha256": "d0903409a62149345e10775c3148d821a6c653c5edc1a80431a7188384d335ed",
+      "source": "areas/A-ai-orchestration/opencode/parametric-cordis-plugin.js"
+    },
+    {
+      "mode": 420,
+      "name": "areas/A-ai-orchestration/opencode/primary-agent-config.js",
+      "sha256": "4f3ef680ebb1e9e2d22c705cd9d0c5309e1ad25abd3fff8599ecfa06e3222934",
+      "source": "areas/A-ai-orchestration/opencode/primary-agent-config.js"
+    },
+    {
+      "mode": 420,
+      "name": "areas/A-ai-orchestration/opencode/provider-declaration.js",
+      "sha256": "f15454dd771e849a609638ab130d9d99cf5cd5212f66e64c15b66497bfe309fd",
+      "source": "areas/A-ai-orchestration/opencode/provider-declaration.js"
+    },
+    {
+      "mode": 420,
+      "name": "areas/A-ai-orchestration/opencode/start-session.js",
+      "sha256": "64e2550262963b1717da409e4ad5e4ff20834e1a30cc88f16e5f30642bd669e1",
+      "source": "areas/A-ai-orchestration/opencode/start-session.js"
+    },
+    {
+      "mode": 420,
+      "name": "tools/configure-opencode-parametric.js",
+      "sha256": "1cf7f9df9e69c27360df6418f934e959b5083dad58f8364a6b4c5cd2eb550f3e",
+      "source": "tools/configure-opencode-parametric.js"
+    }
+  ]
+}

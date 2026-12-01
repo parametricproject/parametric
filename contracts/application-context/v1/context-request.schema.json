@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parametric-platform:contracts:application-context:v1:request",
+  "title": "Application Context Request",
+  "type": "object",
+  "properties": {
+    "module_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requested_information": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "application_identity",
+          "application_version",
+          "application_status",
+          "active_document",
+          "document_state",
+          "selection",
+          "active_workbench"
+        ]
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "module_id",
+    "requested_information"
+  ],
+  "additionalProperties": false
+}

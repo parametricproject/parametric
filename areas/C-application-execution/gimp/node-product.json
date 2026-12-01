@@ -1,0 +1,28 @@
+{
+  "version": "0.1.0-dev.2",
+  "application": "areas/C-application-execution/gimp/module.package.json",
+  "agent": "areas/D-agent-definition/image-editor.package.json",
+  "panel": "areas/C-application-execution/gimp/qualification-panel.js",
+  "application_archive": "modules/gimp.typed-editing-0.1.1.tar.gz",
+  "application_files": [
+    "areas/C-application-execution/gimp"
+  ],
+  "agent_archive": "agents/image-editor-r2.tar.gz",
+  "agent_files": [
+    "areas/D-agent-definition/image-editor.package.json",
+    "areas/D-agent-definition/definitions/image-editor/r2.json",
+    "areas/D-agent-definition/definitions/image-editor/instructions-r2.txt"
+  ],
+  "capabilities": [
+    "gimp.image.create",
+    "gimp.image.inspect",
+    "gimp.layer.create",
+    "gimp.layer.inspect",
+    "gimp.layer.fill_rectangle",
+    "gimp.image.capture",
+    "gimp.image.list"
+  ],
+  "images": [
+    "gimp.image.capture"
+  ]
+}

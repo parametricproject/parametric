@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parametric-platform:contracts:capability-discovery:v1:capability",
+  "title": "Application Capability",
+  "type": "object",
+  "properties": {
+    "capability_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "operation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "urn:parametric-platform:contracts:common:input-schema-ref",
+      "title": "Schema Reference",
+      "type": "object",
+      "properties": {
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "reference"
+      ],
+      "additionalProperties": false
+    },
+    "output_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "urn:parametric-platform:contracts:common:output-schema-ref",
+      "title": "Schema Reference",
+      "type": "object",
+      "properties": {
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "reference"
+      ],
+      "additionalProperties": false
+    },
+    "requirements": {
+      "type": "object",
+      "properties": {
+        "application_context": {
+          "type": "boolean"
+        },
+        "document_required": {
+          "type": "boolean"
+        },
+        "human_approval": {
+          "enum": [
+            "never",
+            "always",
+            "policy_dependent"
+          ]
+        }
+      },
+      "required": [
+        "application_context",
+        "document_required",
+        "human_approval"
+      ],
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "supported": {
+          "type": "boolean"
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "supported"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "capability_id",
+    "name",
+    "description",
+    "version",
+    "operation",
+    "input_schema",
+    "output_schema",
+    "requirements",
+    "verification"
+  ],
+  "additionalProperties": false
+}

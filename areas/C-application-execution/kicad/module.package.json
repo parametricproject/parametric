@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "engine_api": 1,
+  "kind": "application",
+  "id": "kicad.typed-pcb-layout",
+  "version": "0.1.0",
+  "requires": "node24",
+  "native_backend": {
+    "id": "kicad-saved-board",
+    "version": "0.1.0",
+    "application_version": "10.0.8",
+    "transport": "stdio",
+    "bridge": "private-saved-project",
+    "lifecycle": "operator-provisioned"
+  },
+  "resources": [
+    {
+      "name": "README.md",
+      "path": "README.md",
+      "sha256": "ce4c2603d3d3ac26970745ca76da2817d5cec306af592ece7b3afd7a2a9b5713"
+    },
+    {
+      "name": "assessment-Study.kicad_pcb",
+      "path": "assessment/Study.kicad_pcb",
+      "sha256": "4ad9c63a612dd95337035dbd0fdc0c0739c3677abb44929daaf4f45d777332e7"
+    },
+    {
+      "name": "assessment-Study.kicad_pro",
+      "path": "assessment/Study.kicad_pro",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "name": "assessment-fp-lib-table",
+      "path": "assessment/fp-lib-table",
+      "sha256": "e87d8022f6132f64bd5f580b69b03b1e9e886b9fc1c37d26414a8e76aa776e06"
+    },
+    {
+      "name": "backend.js",
+      "path": "backend.js",
+      "sha256": "181753770df3f363cdeb8a775643efca0570384a0a3cc9a34f8a665a1bf81ae8"
+    },
+    {
+      "name": "catalog.js",
+      "path": "catalog.js",
+      "sha256": "b77a5f8af8cb3c281b5668811bb61f6f09d4f9f29fbf511e37595c7d8d113fc8"
+    },
+    {
+      "name": "entry",
+      "path": "engine-package.js",
+      "sha256": "293bb7d277032441dedc6979a046ea6d7a2a89c157436b3baf40672a7e0a92b2"
+    },
+    {
+      "name": "native.py",
+      "path": "native.py",
+      "sha256": "30079f63e4c7ea6f184b26810950207af62d6831a75c5471974f2f76a5798c4e"
+    },
+    {
+      "name": "peer.js",
+      "path": "peer.js",
+      "sha256": "312f0e263380bacc38a4df6a65282d2e2485689079bd4fd7324c3799d26620ac"
+    },
+    {
+      "name": "png.js",
+      "path": "png.js",
+      "sha256": "9a54558c362e25329eda47de25947e55578cdfa8ad3e6095cff2e0313033a727"
+    },
+    {
+      "name": "qualification-panel.js",
+      "path": "qualification-panel.js",
+      "sha256": "2013dacf2ba5a31cbfb712321754e9822ef1d17db11c50668fd0ecf0c6279d46"
+    },
+    {
+      "name": "runtime-pins.json",
+      "path": "runtime-pins.json",
+      "sha256": "8d9d53c4b2287eaeda1177f8e6e6af0a33fd3646ecdf0a21918fa2a44eb7fabc"
+    },
+    {
+      "name": "runtime.py",
+      "path": "runtime.py",
+      "sha256": "dc9124dd59fde116b93483450dea89358c150dc485f7b862277cbbb498cdda8d"
+    }
+  ]
+}

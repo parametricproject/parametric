@@ -1,0 +1,5 @@
+# Third-party source and notices
+
+The matching offline medium supplies the full 23 npm source inputs and Cordis MIT notice in licenses/third-party-source.tar.gz. Package-local licenses and notices govern their respective files. The archive includes the KiCad footprint attribution, CC BY-SA 4.0 license and library design exception under notices/kicad/. Both editable Study boards retain the R1/R2 R_0805_2012Metric footprint adaptations, including placement, references and net assignments. See distribution/node-source-map.tsv for edition-specific sources.
+
+The adapted GIMP plug-in is GPL-3.0-or-later. The matching source kit contains the editable plug-in, upstream attribution, installation procedure, product recipe and archive writer. Follow its README.md and SOURCE-AND-INSTALL.md to build the issued module or install an independently modified copy. The governed distribution supplies software only. Native applications, Node.js, Python, OpenSSL CLI, AI clients and inference runtimes are separately provisioned. Keep upstream notices and applicable license exceptions with redistributions.

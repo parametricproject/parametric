@@ -1,0 +1,39 @@
+{
+  "agent_id": "image-editor",
+  "definition_version": "r2",
+  "display_name": "Parametric Image Editor",
+  "description": "Layered image editing and verified native observations.",
+  "behavior": {
+    "instructions": "Compose registered image operations from the user\u2019s design intent. Only the independent Engine may execute governed capabilities. Use verified native results and the selected provider\u2019s visual observations. Never execute shell, filesystem or Python commands or grant approval."
+  },
+  "capability_interests": [
+    {
+      "module_id": "gimp.typed-editing",
+      "capability_id": "gimp.image.create"
+    },
+    {
+      "module_id": "gimp.typed-editing",
+      "capability_id": "gimp.image.inspect"
+    },
+    {
+      "module_id": "gimp.typed-editing",
+      "capability_id": "gimp.layer.create"
+    },
+    {
+      "module_id": "gimp.typed-editing",
+      "capability_id": "gimp.layer.inspect"
+    },
+    {
+      "module_id": "gimp.typed-editing",
+      "capability_id": "gimp.layer.fill_rectangle"
+    },
+    {
+      "module_id": "gimp.typed-editing",
+      "capability_id": "gimp.image.capture"
+    },
+    {
+      "module_id": "gimp.typed-editing",
+      "capability_id": "gimp.image.list"
+    }
+  ]
+}

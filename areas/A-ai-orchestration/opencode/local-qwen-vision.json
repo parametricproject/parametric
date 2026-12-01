@@ -1,0 +1,17 @@
+{
+  "model": "llamacpp/qwen3.5-9b-vision",
+  "provider": {
+    "llamacpp": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Local llama.cpp",
+      "options": { "baseURL": "http://127.0.0.1:8081/v1" },
+      "models": {
+        "qwen3.5-9b-vision": {
+          "name": "Local Qwen3.5-9B vision",
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 16384, "output": 2048 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,250 @@
+path	terms
+.opencode/plugins/parametric-cordis.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+LICENSE	Apache-2.0 license text and original notice
+LICENSING.md	Project license/notice and governance text; preserve upstream exceptions
+NOTICE	Project license/notice and governance text; preserve upstream exceptions
+OFFICIAL-IDENTITY.md	Project license/notice and governance text; preserve upstream exceptions
+README.md	CC-BY-4.0 eligible original prose; preserve third-party terms
+SECURITY.md	CC-BY-4.0 eligible original prose; preserve third-party terms
+areas/A-ai-orchestration/engine-selection.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/A-ai-orchestration/goose/custom_local_qwen_vision.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/A-ai-orchestration/goose/designer-context.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/A-ai-orchestration/goose/start-session.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/A-ai-orchestration/opencode/capability-exposure.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/A-ai-orchestration/opencode/cordis-native-approval-adapter.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/A-ai-orchestration/opencode/engine-client.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/A-ai-orchestration/opencode/local-qwen-vision.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/A-ai-orchestration/opencode/parametric-cordis-plugin.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/A-ai-orchestration/opencode/primary-agent-config.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/A-ai-orchestration/opencode/provider-declaration.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/A-ai-orchestration/opencode/start-session.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/area-d-requester-identity.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/bounded-cad-session.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/cad-session-policy.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/cad-session-state-store.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/capability-approval-binding.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/cordis-approval-gate.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/cordis-approval-service.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/invocation-attempt-budget.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/linux-executable-provenance.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/linux-operator-channel.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/linux-peer-identity-policy.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/linux-peercred-connector.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/linux-peercred-helper-runtime.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/linux-terminal-operator-companion-worker.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/linux-terminal-operator-companion.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/local-approval-broker-client.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/local-approval-broker.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/signed-operator-reviewer.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/approval/terminal-cad-session-approval.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/discovery/capability-registry.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/execution/area-c-execution-host.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/execution/execution-diagnostics.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/execution/governed-capability-executor.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/execution/historical-authority.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/execution/invocation-state-store.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/execution/mock-cad-workflow-harness.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/execution/provenance-floor.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/execution/session-policy-history.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/execution/terminal-human-approval.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/mcp/freecad-status-mcp-adapter.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/mcp/mock-area-b-approval-broker.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/mcp/mock-freecad-status-mcp-server.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/mcp/northbound/cordis-northbound-mcp.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/mcp/northbound/image-result.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/mcp/southbound/stdio-mcp-client-adapter.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/module-manager/module-registry.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/runtime/README.md	CC-BY-4.0 original prose, Apache-2.0 original samples; preserve prior grants and quotations
+areas/B-integration-core/runtime/area-b-runtime.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/B-integration-core/validation/contract-validator.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/gimp/backend.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/gimp/catalog.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/gimp/engine-package.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/gimp/inputs.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/gimp/module.package.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/gimp/native-client.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/gimp/native/COPYING	GPL-3.0-or-later plug-in; preserve upstream license and provenance
+areas/C-application-execution/gimp/native/PROVENANCE.md	GPL-3.0-or-later plug-in; preserve upstream license and provenance
+areas/C-application-execution/gimp/native/enroll.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/gimp/native/parametric-gimp.py	GPL-3.0-or-later plug-in; preserve upstream license and provenance
+areas/C-application-execution/gimp/node-product.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/gimp/qualification-panel.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/kicad/README.md	CC-BY-4.0 original prose, Apache-2.0 original samples; preserve prior grants and quotations
+areas/C-application-execution/kicad/assessment/Study.kicad_pcb	CC-BY-SA-4.0 footprints with KiCad design exception; preserve mixed board attribution
+areas/C-application-execution/kicad/assessment/Study.kicad_pro	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/kicad/assessment/fp-lib-table	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/kicad/backend.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/kicad/catalog.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/kicad/engine-package.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/kicad/module.package.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/kicad/native.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/kicad/node-product.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/kicad/peer.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/kicad/png.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/kicad/qualification-panel.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/kicad/runtime-pins.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/kicad/runtime.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/module-loader.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/D-agent-definition/assignment/assignment-validation.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/D-agent-definition/definition-loader.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/D-agent-definition/definitions/image-editor/instructions-r2.txt	CC-BY-4.0 original prose, Apache-2.0 original samples; preserve prior grants and quotations
+areas/D-agent-definition/definitions/image-editor/r2.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/D-agent-definition/definitions/pcb-designer/instructions.txt	CC-BY-4.0 original prose, Apache-2.0 original samples; preserve prior grants and quotations
+areas/D-agent-definition/definitions/pcb-designer/r1.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/D-agent-definition/eligibility/capability-eligibility.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/D-agent-definition/image-editor.package.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/D-agent-definition/pcb-designer.package.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/D-agent-definition/registry/agent-definition-registry.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/D-agent-definition/registry/repository-primary-definition.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/D-agent-definition/schemas/v1/agent-definition.schema.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/D-agent-definition/schemas/v1/assignment.schema.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/E-runtime-infrastructure/distribution/beta_zip.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/E-runtime-infrastructure/distribution/component-admin.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/E-runtime-infrastructure/distribution/component-entry.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/E-runtime-infrastructure/distribution/component_store.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/E-runtime-infrastructure/distribution/install-node.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/E-runtime-infrastructure/distribution/install.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/E-runtime-infrastructure/distribution/products.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/E-runtime-infrastructure/distribution/start-here.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/E-runtime-infrastructure/distribution/update-admin.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+contracts/PACKAGE_CONTENTS.md	Apache-2.0
+contracts/README.md	Apache-2.0
+contracts/SPECIFICATION.md	Apache-2.0
+contracts/application-context/v1/README.md	Apache-2.0
+contracts/application-context/v1/context-request.schema.json	Apache-2.0
+contracts/application-context/v1/context-response.schema.json	Apache-2.0
+contracts/authorization/v1/README.md	Apache-2.0
+contracts/authorization/v1/authorization-request.schema.json	Apache-2.0
+contracts/authorization/v1/authorization-response.schema.json	Apache-2.0
+contracts/capability-discovery/v1/README.md	Apache-2.0
+contracts/capability-discovery/v1/capability-list.schema.json	Apache-2.0
+contracts/capability-discovery/v1/capability.schema.json	Apache-2.0
+contracts/capability-discovery/v1/examples/freecad-create-sketch.example.json	Apache-2.0
+contracts/common/errors/error.schema.json	Apache-2.0
+contracts/common/identifiers/identifiers.schema.json	Apache-2.0
+contracts/common/metadata/metadata.schema.json	Apache-2.0
+contracts/execution-lifecycle/v1/README.md	Apache-2.0
+contracts/execution-lifecycle/v1/cancellation-request.schema.json	Apache-2.0
+contracts/execution-lifecycle/v1/cancellation-response.schema.json	Apache-2.0
+contracts/execution-lifecycle/v1/execution-request.schema.json	Apache-2.0
+contracts/execution-lifecycle/v1/execution-status.schema.json	Apache-2.0
+contracts/execution-result/v1/README.md	Apache-2.0
+contracts/execution-result/v1/execution-error.schema.json	Apache-2.0
+contracts/execution-result/v1/execution-result.schema.json	Apache-2.0
+contracts/module-registration/v1/README.md	Apache-2.0
+contracts/module-registration/v1/examples/freecad-manifest.example.json	Apache-2.0
+contracts/module-registration/v1/manifest.schema.json	Apache-2.0
+contracts/operation-request/v1/README.md	Apache-2.0
+contracts/operation-request/v1/examples/create-sketch.example.json	Apache-2.0
+contracts/operation-request/v1/operation-request.schema.json	Apache-2.0
+contracts/validation/v1/README.md	Apache-2.0
+contracts/validation/v1/validation-request.schema.json	Apache-2.0
+contracts/validation/v1/validation-response.schema.json	Apache-2.0
+contracts/verification/v1/README.md	Apache-2.0
+contracts/verification/v1/examples/fully-constrained-sketch.example.json	Apache-2.0
+contracts/verification/v1/verification-request.schema.json	Apache-2.0
+contracts/verification/v1/verification-response.schema.json	Apache-2.0
+distribution/launcher-product.json	Apache-2.0 original software and package data
+distribution/launcher.json	Apache-2.0 original software and package data
+distribution/node-source-map.tsv	Apache-2.0 original software and package data
+distribution/opencode.json	Apache-2.0 original software and package data
+distribution/rebuild-component.py	Apache-2.0 original software and package data
+editions/gimp@0.1.0-dev.2/node.json	Apache-2.0 original software and package data
+editions/kicad@0.1.0-dev.2/node.json	Apache-2.0 original software and package data
+editions/kicad@0.1.0-dev.3/areas/C-application-execution/kicad/README.md	CC-BY-4.0 original prose, Apache-2.0 original samples; preserve prior grants and quotations
+editions/kicad@0.1.0-dev.3/areas/C-application-execution/kicad/catalog.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+editions/kicad@0.1.0-dev.3/areas/C-application-execution/kicad/module.package.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+editions/kicad@0.1.0-dev.3/areas/C-application-execution/kicad/native.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+editions/kicad@0.1.0-dev.3/areas/C-application-execution/kicad/node-product.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+editions/kicad@0.1.0-dev.3/node.json	Apache-2.0 original software and package data
+licenses/CC-BY-4.0.txt	License/provenance material; preserve terms and attribution identified by member
+licenses/INSTALLATION_AUTHORITY.md	License/provenance material; preserve terms and attribution identified by member
+licenses/PERSISTENT_ADMISSION.md	License/provenance material; preserve terms and attribution identified by member
+licenses/README.md	License/provenance material; preserve terms and attribution identified by member
+licenses/THIRD-PARTY.md	License/provenance material; preserve terms and attribution identified by member
+licenses/corresponding/gimp/gimp-source/CC-BY-4.0.txt	Preserve exact stated license/notice and applicable credits
+licenses/corresponding/gimp/gimp-source/INSTALLATION_AUTHORITY.md	CC-BY-4.0 eligible original prose; cited and embedded materials retain their grants
+licenses/corresponding/gimp/gimp-source/LICENSE	Preserve exact stated license/notice and applicable credits
+licenses/corresponding/gimp/gimp-source/LICENSING.md	Preserve exact stated license/notice and applicable credits
+licenses/corresponding/gimp/gimp-source/NOTICE	Preserve exact stated license/notice and applicable credits
+licenses/corresponding/gimp/gimp-source/PERSISTENT_ADMISSION.md	CC-BY-4.0 eligible original prose; cited and embedded materials retain their grants
+licenses/corresponding/gimp/gimp-source/README.md	CC-BY-4.0 eligible original prose; cited and embedded materials retain their grants
+licenses/corresponding/gimp/gimp-source/SHA256SUMS	Factual digest inventory
+licenses/corresponding/gimp/gimp-source/SOURCE-AND-INSTALL.md	CC-BY-4.0 eligible original prose; cited and embedded materials retain their grants
+licenses/corresponding/gimp/gimp-source/beta_zip.py	Apache-2.0 original packaging code
+licenses/corresponding/gimp/gimp-source/module-files.sha256	Factual digest inventory
+licenses/corresponding/gimp/gimp-source/package-module.py	Apache-2.0 original packaging code
+licenses/corresponding/gimp/gimp-source/products.py	Apache-2.0 original packaging code
+licenses/corresponding/gimp/gimp-source/source/LICENSE	Apache-2.0 license text and original notice
+licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/backend.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/catalog.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/engine-package.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/inputs.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/module.package.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native-client.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native/COPYING	GPL-3.0-or-later plug-in; preserve upstream license and provenance
+licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native/PROVENANCE.md	GPL-3.0-or-later plug-in; preserve upstream license and provenance
+licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native/enroll.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native/parametric-gimp.py	GPL-3.0-or-later plug-in; preserve upstream license and provenance
+licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/node-product.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/qualification-panel.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+licenses/dependency-sources.json	License/provenance material; preserve terms and attribution identified by member
+licenses/file-terms.tsv	License/provenance material; preserve terms and attribution identified by member
+licenses/source-manifest.tsv	License/provenance material; preserve terms and attribution identified by member
+licenses/upstream/kicad/CC-BY-SA-4.0.txt	CC-BY-SA-4.0 with KiCad design exception; attribution and license texts
+licenses/upstream/kicad/KiCad-NOTICE.md	CC-BY-SA-4.0 with KiCad design exception; attribution and license texts
+licenses/upstream/kicad/KiCad-footprints-LICENSE.md	CC-BY-SA-4.0 with KiCad design exception; attribution and license texts
+package-lock.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+package.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/configure-opencode-parametric.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/admission-snapshot.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/broker-lease-maintenance.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/catalog.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/component-admin.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/component-admission.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/component-gate.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/connect.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/execution.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/host-backend.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/installation-authority.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/launcher-control.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/operator-channel.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/package-files.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/recovery-admin.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/recovery-identity.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/recovery-sign.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/serve.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/session-policy.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/session.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/state.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launch-parametric.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/application-setup.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/bindings/files.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/bindings/gimp.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/bindings/index.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/bindings/kicad.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/client-terminal.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/components.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/connect-session.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/diagnostics.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/engine-readiness.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/harness-executable.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/inference-readiness.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/installed-nodes.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/main.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/maintenance.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/official-admission.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/profile-panel.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/profiles.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/review-window.py	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/review.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/screen.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/security-status.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/session-policy.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/setup-runner.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/setup-worker.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/terminal-input.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/tools-panel.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/validate-node.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/maintenance/inspect-retired-scope.mjs	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/maintenance/recovery-setup.py	Apache-2.0 original software/configuration; retain embedded third-party terms

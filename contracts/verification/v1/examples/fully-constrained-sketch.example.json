@@ -1,0 +1,42 @@
+{
+  "verification_id": "verify-001",
+  "operation_id": "op-001",
+  "status": "completed",
+  "overall_result": "passed",
+  "checks": [
+    {
+      "criterion": "object_exists",
+      "result": "passed",
+      "expected_value": true,
+      "observed_value": true,
+      "evidence": [
+        {
+          "source": "application_inspection"
+        }
+      ]
+    },
+    {
+      "criterion": "degrees_of_freedom",
+      "result": "passed",
+      "expected_value": 0,
+      "observed_value": 0,
+      "evidence": [
+        {
+          "source": "application constraint solver"
+        }
+      ]
+    },
+    {
+      "criterion": "fully_constrained",
+      "result": "passed",
+      "expected_value": true,
+      "observed_value": true,
+      "evidence": [
+        {
+          "source": "application constraint solver"
+        }
+      ]
+    }
+  ],
+  "verified_at": "2026-11-17T18:03:00Z"
+}

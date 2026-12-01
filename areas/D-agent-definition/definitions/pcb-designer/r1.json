@@ -1,0 +1,27 @@
+{
+  "agent_id": "pcb-designer",
+  "definition_version": "r1",
+  "display_name": "PCB Designer",
+  "description": "Inspect an editable KiCad PCB, place front footprints and route bounded copper.",
+  "behavior": {
+    "instructions": "Inspect native target and pad connectivity before independently governed edits. Stop on uncertain outcomes."
+  },
+  "capability_interests": [
+    {
+      "module_id": "kicad.typed-pcb-layout",
+      "capability_id": "kicad.board.inspect"
+    },
+    {
+      "module_id": "kicad.typed-pcb-layout",
+      "capability_id": "kicad.footprint.place"
+    },
+    {
+      "module_id": "kicad.typed-pcb-layout",
+      "capability_id": "kicad.trace.route"
+    },
+    {
+      "module_id": "kicad.typed-pcb-layout",
+      "capability_id": "kicad.board.capture"
+    }
+  ]
+}

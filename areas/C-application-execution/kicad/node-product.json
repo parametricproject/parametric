@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0-dev.1",
+  "application": "areas/C-application-execution/kicad/module.package.json",
+  "agent": "areas/D-agent-definition/pcb-designer.package.json",
+  "panel": "areas/C-application-execution/kicad/qualification-panel.js",
+  "application_archive": "modules/kicad.typed-pcb-layout-0.1.0.tar.gz",
+  "application_files": [
+    "areas/C-application-execution/kicad"
+  ],
+  "agent_archive": "agents/pcb-designer-r1.tar.gz",
+  "agent_files": [
+    "areas/D-agent-definition/pcb-designer.package.json",
+    "areas/D-agent-definition/definitions/pcb-designer"
+  ],
+  "capabilities": [
+    "kicad.board.inspect",
+    "kicad.footprint.place",
+    "kicad.trace.route",
+    "kicad.board.capture"
+  ],
+  "images": [
+    "kicad.board.capture"
+  ]
+}

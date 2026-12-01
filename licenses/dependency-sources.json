@@ -1,0 +1,146 @@
+[
+  {
+    "group": "npm",
+    "name": "cordis-4.0.0-rc.13.tgz",
+    "sha256": "7889b8ba5a33809dde4ca018f91025850614c14039d3902ef3412f011949ef51",
+    "url": "https://registry.npmjs.org/cordis/-/cordis-4.0.0-rc.13.tgz"
+  },
+  {
+    "group": "notices",
+    "name": "Cordis-MIT.txt",
+    "sha256": "034fb52b1d57360ecbae6cb1632a88f86fd7c3d3f5631a5f082710203dda0be7",
+    "url": "https://raw.githubusercontent.com/cordiverse/cordis/bc9fae7a92de7f74417e54eaf3decdecf71f937a/LICENSE"
+  },
+  {
+    "group": "npm",
+    "name": "@modelcontextprotocol-client-2.4.0.tgz",
+    "sha256": "55c36d1e1ee68f34b614f6f75cc1f5d9a3c6506faa0ab1ced833745244170de7",
+    "url": "https://registry.npmjs.org/@modelcontextprotocol/client/-/client-2.4.0.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "@modelcontextprotocol-core-2.4.0.tgz",
+    "sha256": "e0c1eb59e43eeb6c9912e8f4dbd0c473976cdd4dda21f9473958d2bd15e3a98c",
+    "url": "https://registry.npmjs.org/@modelcontextprotocol/core/-/core-2.4.0.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "@modelcontextprotocol-server-2.4.0.tgz",
+    "sha256": "5fe197468cda6f6b1244408b7a418d263e4b2c936add391a0094dcb10e5e49f7",
+    "url": "https://registry.npmjs.org/@modelcontextprotocol/server/-/server-2.4.0.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "@standard-schema-spec-1.1.0.tgz",
+    "sha256": "a7cb7268be280ab518d450f8c3b07c86f23417225c0ab53691ed59b3067cceaf",
+    "url": "https://registry.npmjs.org/@standard-schema/spec/-/spec-1.1.0.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "ajv-8.20.0.tgz",
+    "sha256": "b2f0b3a893bbb8cc5efb6814f08b1499e19e31d5dd73683f5893382f48f6e7b3",
+    "url": "https://registry.npmjs.org/ajv/-/ajv-8.20.0.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "ajv-formats-3.0.1.tgz",
+    "sha256": "f4d6980fd367381fd29199066911e863db8d97496613b6c2c5b91563a150acc5",
+    "url": "https://registry.npmjs.org/ajv-formats/-/ajv-formats-3.0.1.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "cosmokit-1.8.1.tgz",
+    "sha256": "b3aedc76e40b5cebf23e46b46701c101f8e00401562029893d2b2495fe61cc90",
+    "url": "https://registry.npmjs.org/cosmokit/-/cosmokit-1.8.1.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "cross-spawn-7.0.6.tgz",
+    "sha256": "188c320cdc413adfec03098fda72af7a9b02152ba13d3a8f87f172d93ced38ea",
+    "url": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "eventsource-3.0.7.tgz",
+    "sha256": "7c62d4bb196e59b39c5af79e550d6fe4261649a74d9f5e605b071e1da6081c92",
+    "url": "https://registry.npmjs.org/eventsource/-/eventsource-3.0.7.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "eventsource-parser-3.1.1.tgz",
+    "sha256": "44a0a0ca6cecea76ac47de3e73414ceb32dbbfb8f3b6408906d81170c68e36ed",
+    "url": "https://registry.npmjs.org/eventsource-parser/-/eventsource-parser-3.1.1.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "fast-deep-equal-3.1.3.tgz",
+    "sha256": "b019a0980f27638dc3f85836b0e478f188e00d7a6e5852c0819fa86f56e47b8f",
+    "url": "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "fast-uri-3.1.9.tgz",
+    "sha256": "4f5a67f7b61110aae7b3ad38e806627f5712f4c150bd38eb804a562e69a9ee5e",
+    "url": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "isexe-2.0.0.tgz",
+    "sha256": "47cfe872e088e28c53b736fef305324b57cc1cfc9f72a9b0f769f92731cb8359",
+    "url": "https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "jose-6.2.18.tgz",
+    "sha256": "74f10b4021f84c0f926bcdd9fac19baf37bb6e555692fd8a106abade3ba39204",
+    "url": "https://registry.npmjs.org/jose/-/jose-6.2.18.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "json-schema-traverse-1.0.0.tgz",
+    "sha256": "023222622df29fc274bde5d3590e47aa1d4a8e3c1d6e2aba029948ed79799b21",
+    "url": "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "path-key-3.1.1.tgz",
+    "sha256": "4b8999acb914830edcd3c5b8fec632b32c6bc759ac3edc86336f5a9e08ba7b92",
+    "url": "https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "pkce-challenge-5.0.1.tgz",
+    "sha256": "d1fcbbae5bc05562d13de7c520c2951699e8262a8317fa6c8bbcd8dcff3bea70",
+    "url": "https://registry.npmjs.org/pkce-challenge/-/pkce-challenge-5.0.1.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "require-from-string-2.0.2.tgz",
+    "sha256": "cb694a4965908f7775a0c757f00cf4e624d193cd71d77988fbcca0f597b88d82",
+    "url": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "shebang-command-2.0.0.tgz",
+    "sha256": "9acba5bd18a51e9cdf5898380e4df63f803e1844def64ae1a46f88cff86d556e",
+    "url": "https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "shebang-regex-3.0.0.tgz",
+    "sha256": "fedbabaa6db26c6be0183f82777dfa852d59a62f8885de93bd32ebc28758958f",
+    "url": "https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "which-2.0.2.tgz",
+    "sha256": "a13adf5fddeb769655edce551e81fbb11904b9c9be76d95e41da8c4c499d4edc",
+    "url": "https://registry.npmjs.org/which/-/which-2.0.2.tgz"
+  },
+  {
+    "group": "npm",
+    "name": "zod-4.6.7.tgz",
+    "sha256": "84efd155bed93270286e793fc951be270b536cbd5b0eeb111f0fa3967201d698",
+    "url": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz"
+  }
+]
