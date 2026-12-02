@@ -9,6 +9,7 @@ README.md	CC-BY-4.0 eligible original prose; preserve third-party terms
 RELEASE-NOTES.md	CC BY 4.0 original prose
 SECURITY.md	CC-BY-4.0 eligible original prose; preserve third-party terms
 START_HERE.md	CC BY 4.0 original prose
+UPDATE.md	CC BY 4.0 original prose
 areas/A-ai-orchestration/engine-selection.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/A-ai-orchestration/goose/custom_local_qwen_vision.json	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/A-ai-orchestration/goose/designer-context.js	Apache-2.0 original software/configuration; retain embedded third-party terms
@@ -65,11 +66,11 @@ areas/C-application-execution/gimp/catalog.js	Apache-2.0 original software/confi
 areas/C-application-execution/gimp/engine-package.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/C-application-execution/gimp/inputs.json	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/C-application-execution/gimp/module.package.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+areas/C-application-execution/gimp/native-client.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/C-application-execution/gimp/native/COPYING	GPL-3.0-or-later plug-in; preserve upstream license and provenance
 areas/C-application-execution/gimp/native/PROVENANCE.md	GPL-3.0-or-later plug-in; preserve upstream license and provenance
 areas/C-application-execution/gimp/native/enroll.py	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/C-application-execution/gimp/native/parametric-gimp.py	GPL-3.0-or-later plug-in; preserve upstream license and provenance
-areas/C-application-execution/gimp/native-client.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/C-application-execution/gimp/node-product.json	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/C-application-execution/gimp/qualification-panel.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/C-application-execution/kicad/README.md	CC-BY-4.0 original prose, Apache-2.0 original samples; preserve prior grants and quotations
@@ -186,11 +187,11 @@ licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gim
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/engine-package.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/inputs.json	Apache-2.0 original software/configuration; retain embedded third-party terms
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/module.package.json	Apache-2.0 original software/configuration; retain embedded third-party terms
+licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native-client.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native/COPYING	GPL-3.0-or-later plug-in; preserve upstream license and provenance
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native/PROVENANCE.md	GPL-3.0-or-later plug-in; preserve upstream license and provenance
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native/enroll.py	Apache-2.0 original software/configuration; retain embedded third-party terms
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native/parametric-gimp.py	GPL-3.0-or-later plug-in; preserve upstream license and provenance
-licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native-client.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/node-product.json	Apache-2.0 original software/configuration; retain embedded third-party terms
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/qualification-panel.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 licenses/dependency-sources.json	License/provenance material; preserve terms and attribution identified by member
