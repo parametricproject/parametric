@@ -10,6 +10,10 @@ export function requireAuthority(condition){
 export function readAuthority(store){
   try{
     const {value,sha256}=privateRecord(join(store,'installation-authority.json'),4096)
+    return decodeAuthority(value,sha256)
+  }catch{requireAuthority(false)}
+}
+export function decodeAuthority(value,sha256){
     requireAuthority(Object.keys(value).sort().join(',')==='format,issuer,mode,root_sha256,scope,spki' &&
       value.format===1 && ['official-pnap','standalone-operator'].includes(value.mode) &&
       [value.issuer,value.scope].every(v=>typeof v==='string' && /^[!-~][ -~]{0,127}$/.test(v)))
@@ -18,7 +22,6 @@ export function readAuthority(store){
     const key=createPublicKey({type:'spki',format:'der',key:bytes})
     requireAuthority(key.asymmetricKeyType==='ed25519' && key.export({type:'spki',format:'der'}).equals(bytes))
     return {value,sha256,key}
-  }catch{requireAuthority(false)}
 }
 export function verifyStatus(authority,status,bytes,signature){
   const {value,key}=authority

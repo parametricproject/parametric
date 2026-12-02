@@ -30,6 +30,20 @@ function pendingResult(generation,revision,fields){
 const path=mode==='promote-pending'?undefined:instanceDirectory({create:mode==='gate' && action==='enroll'})
 if(mode==='promote-pending'){
   console.log(JSON.stringify(pendingResult(action,expected,extra)))
+}else if(['local-enroll','local-promote','local-disable','local-status'].includes(mode)){
+  let owner
+  try{
+    const stateDirectory=instanceDirectory({create:false})
+    if(mode==='local-status' && action===undefined){
+      console.log(JSON.stringify(openAdmission({stateDirectory,requiredDomain:'local-operator'}).localStatus()))
+    }else{
+      const [base,...pins]=extra
+      owner=acquireComponentOwner(stateDirectory,{role:'setup',requireExisting:true})
+      const reader=openAdmission({stateDirectory,owner,requiredDomain:'local-operator'})
+      console.log(JSON.stringify(reader.changeLocal(mode,action,expected,base,pins)))
+    }
+  }catch(error){console.log(JSON.stringify(error.code==='ADMISSION_BUSY'?{error:error.code}:admissionRefusal(error)))}
+  finally{owner?.close()}
 }else if(mode==='admission-reader-info' && action===undefined){
   const a=installationAuthority(path)
   console.log(JSON.stringify({admission_reader:2,authority_sha256:a.sha256}))

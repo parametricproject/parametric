@@ -1,4 +1,4 @@
-import {officialOffer,officialReader,requireOfficial,withOfficialAdmission} from './official-admission.js'
+import {nodeOffer,requireNode,trustLabel,withNodeAdmission} from './official-admission.js'
 import {fileURLToPath} from 'node:url'
 import {checkedConnection} from './connect-session.js'
 import {diagnosticBuffer} from './diagnostics.js'
@@ -48,6 +48,10 @@ function help(){
     'a show NAME | a edit NAME | a delete NAME — inspect, edit or review deletion. a confirm NAME confirms a reviewed deletion. Configure a harness executable and a provider separately.',
     't [CAPABILITY] — inspect registered tools and permissions; select an entry for its arguments and restrictions.',
     's 15 | 30 | 60 | indefinite — configure review timing for the next Engine. s desktop | terminal — choose the review presenter.',
+    'c local evidence ZIP_SHA256 — choose receipt-bound review JSON and inspect its declarations.',
+    'c local trust ZIP_SHA256 — confirm the displayed local trust review. c local activate|revoke ZIP_SHA256 — review activation or removal, then c local confirm ZIP_SHA256.',
+    'c local — inspect staged Nodes. c local review ZIP_SHA256 — review the exact unsigned package.',
+    'c import [ABSOLUTE_ZIP] — stage an unsigned Core Node for local review.',
     'c browse [PIN SOURCE] — list eligible Node editions. c offer EDITION — prepare a listed Node. SOURCE is github:vVERSION or an absolute media directory. Obtain PIN independently from the publisher.',
     'c security — inspect authenticated installation status, expiry and refresh steps. c refresh — submit a signed offline status packet to the installed manager.',
     'c inventory — see exact identities and prepared changes. c available PIN SOURCE — inspect an authenticated index. c prepare PIN SOURCE — stage compatible changes.',
@@ -72,15 +76,13 @@ let selectedNode
 function nodeList(){
   let unavailable=false
   const nodes=installedNodes(installation,message=>{unavailable=true;console.error(message)})
-  let reader
-  try{if(nodes.size)reader=officialReader()}catch{}
   for(const [id,node] of nodes){
-    const admission=officialOffer(node,reader)
+    const admission=nodeOffer(node)
     if(['expiring','expired'].includes(admission.validity_state))console.log(id+' · '+admissionTerm(admission))
     if(admission.disposition!=='admitted'){nodes.delete(id);unavailable=true;console.log(id+' · '+admission.code+' · See c security.')}
   }
   const status=unavailable?'No eligible Core Nodes.':'No installed Core Nodes.'
-  const next='Use c inventory for read-only inspection or c browse for official PNAP-admitted editions.'
+  const next='Use c inventory for read-only inspection or c browse for official editions. Use c local for local development Nodes.'
   return {nodes,empty:status+' '+next}
 }
 async function selectNode(id,remember=false){
@@ -95,14 +97,14 @@ async function selectNode(id,remember=false){
   if(id && !nodes.has(id)){selectedNode=undefined;throw Error('Requested Node unavailable. No Node selected.')}
   if(remember && id)profiles.nodeSelection(id)
   selectedNode=nodes.get(id)
-  console.log(selectedNode?'Selected '+selectedNode.id+' | '+selectedNode.spec.agent.identity+' | 2 Application setup':
+  console.log(selectedNode?'Selected '+selectedNode.id+' | '+selectedNode.spec.agent.identity+' | '+trustLabel(selectedNode.domain)+' | 2 Application setup':
     nodes.size?'Choose n NODE@VERSION':empty)
 }
 async function useOriginalPanel(use){
   if(!selectedNode)return
   const current=installedNode(selectedNode.id)
-  if(current.binding!==selectedNode.binding)throw Error('Node binding changed. Select the reviewed edition again.')
-  return withOfficialAdmission({edition:current.id,action:'panel',caller:fileURLToPath(current.panel)},async recheck=>{
+  if(current.binding!==selectedNode.binding || current.domain!==selectedNode.domain || current.receipt!==selectedNode.receipt || current.head?.sha256!==selectedNode.head?.sha256)throw Error('Node binding changed. Select the reviewed edition again.')
+  return withNodeAdmission(current,{edition:current.id,action:'panel',caller:fileURLToPath(current.panel)},async recheck=>{
     recheck()
     const panel=await import(current.panel)
     recheck()
@@ -125,7 +127,7 @@ function info(title,lines,choices){
     'Maintenance':['recovery','outer','lease','identity','updates','repair'].map(value=>action('m '+value,value)),
     'Recovery':['outer','lease','identity'].map(value=>action('m '+value,value))
   }
-  const parents={'Security refresh':'c security','Installation security':'c','Withdrawn component':'c','Available components':'c','Confirm component selection':'c','Component preparation':'c',
+  const parents={'Staged Node':'c local','Review local Node':'c local','Local development Nodes':'c','Local Node decision':'c local','Review local activation':'c local','Review local removal':'c local','Security refresh':'c security','Installation security':'c','Withdrawn component':'c','Available components':'c','Confirm component selection':'c','Component preparation':'c',
     'Delete profile':'a','Provider readiness':'a','Recovery':'m','Recovery identity':'m','Repair and rollback':'m',
     'Invocation':'m recovery','Updates':'m','Components':undefined}
   backTarget=parents[title]??(title.startsWith('Profile ')?'a':choices?.some(item=>item.command==='t')?'t':undefined)
@@ -143,14 +145,14 @@ async function installedEngine(arg,rest){
   if(!arg){
     const running=engines.status()
     const choices=['Engine '+running.engine+(running.reviewPolicy?' | '+running.reviewPolicy:'')]
-    const admitted=selectedNode && officialOffer(selectedNode).disposition==='admitted'
+    const admitted=selectedNode && nodeOffer(selectedNode).disposition==='admitted'
     const actions=[]
     if(admitted && !engines.owns()){
       choices.push('5 execute — start native Engine with independent review','5 native — discovery only')
       actions.push(action('5 native','Discover'),action('5 execute','Start governed Engine'))
     }
     if(running.lastStartupBlocker)choices.push(running.lastStartupBlocker)
-    if(!admitted)choices.push('Use n to select a PNAP-admitted Node. Inspect c security or c inventory.')
+    if(!admitted)choices.push('Use n to select an admitted Node. Inspect c security or c local.')
     else if(!preferences.profile)choices.push('Use a to configure or select an Area A profile.')
     else if(!engines.owns())choices.push('Use 2 live to check application readiness before starting the Engine.')
     if(engines.owns())choices.push('6 — stop the owned Engine before changing mode')
@@ -164,8 +166,8 @@ async function installedEngine(arg,rest){
     throw Error('Use 5 for the Engine commands available in this installation.')
   if(!selectedNode)throw Error('Install and select a Core Node first')
   const current=installedNode(selectedNode.id)
-  if(current.binding!==selectedNode.binding)throw Error('Node binding changed. Select the reviewed edition again.')
-  requireOfficial(current.id)
+  if(current.binding!==selectedNode.binding || current.domain!==selectedNode.domain || current.receipt!==selectedNode.receipt || current.head?.sha256!==selectedNode.head?.sha256)throw Error('Node binding changed. Select the reviewed edition again.')
+  requireNode(current)
   if(mode==='native' && !existsSync(new URL('../engine/serve.js',import.meta.url)))throw Error('Native Engine files are missing. Repair the native-engine component from the reviewed Launcher media.')
   if(operation==='execute'){
     info('Engine startup','Checking the selected application before starting governed execution.')
@@ -199,7 +201,7 @@ async function run(raw){
   try {
     if(command!=='review' && !(command==='t' && ['ask','block'].includes(arg)))engines.policy()?.dismiss()
     if(command!=='a' || arg!=='confirm')profileUI.dismiss()
-    if(command!=='c' || arg!=='confirm')components('dismiss')
+    if(command!=='c' || arg!=='confirm')components('dismiss',command==='c' && arg==='local' && ['trust','confirm'].includes(rest[0])?'keep-local':undefined)
     if(line==='0'){leave();return}
     if(!profileUI.active() && !maintenanceInput && command==='c' && (!arg || ['inventory','security','cancel'].includes(arg))){
       await components(arg);return
@@ -214,7 +216,7 @@ async function run(raw){
     if(!readOnly && !['cancel','back'].includes(line.toLowerCase()))assertCurrentComponents(installation)
     if(await setup.input(line))return
     if(command==='c' && !profileUI.active() && !maintenanceInput){
-      const input=await components(arg,rest[0],value.replace(/^\S+\s*/,''))
+      const input=arg==='import'?await components(arg,value):await components(arg,rest[0],value.replace(/^\S+\s*/,''))
       if(input){maintenanceInput={...input,values:[]};if(screen)screen.prompt(input.prompts[0]);else console.log(input.prompts[0])}
       return
     }
@@ -289,9 +291,9 @@ async function run(raw){
       if(arg)await selectNode(arg,true)
       else {
         const {nodes,empty}=nodeList()
-        const choices=[...nodes.keys()].map(id=>action('n '+id,id))
+        const choices=[...nodes.values()].map(node=>action('n '+node.id,node.id+' · '+trustLabel(node.domain)))
         if(managed)choices.push(action('c browse','Browse available Nodes'))
-        info('Installed Nodes',[...nodes.keys()].join('\n')||empty,choices)
+        info('Installed Nodes',[...nodes.values()].map(node=>node.id+' · '+trustLabel(node.domain)).join('\n')||empty,choices)
       }
       return
     }

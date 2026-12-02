@@ -10,4 +10,4 @@ From a trusted connected device obtain the status file and detached signature. C
 
 Admission reflects the last authenticated disposition received for a specific edition. It gives no continuous vulnerability clearance. Area B decides each governed operation independently, with the existing Ask/Block and independent approval requirements. Security maintenance is best effort. Consumer registration, subscriptions and mandatory online verification are unnecessary for offline operation.
 
-FreeCAD is deferred from this distribution pending remediation of dependency findings. Its affected runtime and dependencies are excluded. Genesis revision 1 has been issued.
+FreeCAD dev.6 is supplied separately for local development. Consult its receipt-specific security notice. Locally trusted executable code runs with the operator account privileges.

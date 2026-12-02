@@ -4,9 +4,11 @@ import { attachedTransport } from './host-backend.js'
 import { operatorChannel } from './operator-channel.js'
 import { once } from 'node:events'
 import { lstatSync, mkdirSync, mkdtempSync, realpathSync, rmdirSync, rmSync, writeFileSync, unlinkSync } from 'node:fs'
-import { join, sep } from 'node:path'
+import { basename, dirname, join, sep } from 'node:path'
 import { StdioServerTransport } from '@modelcontextprotocol/server/stdio'
 import { startEngine } from './session.js'
+import {openAdmission} from './component-admission.js'
+import {installedFile} from './package-files.js'
 import { discoverInstallation, selectPackages } from './catalog.js'
 
 import {acquireComponentOwner,bindEndpoint,engineRoot,installationAuthority} from './component-gate.js'
@@ -34,10 +36,26 @@ let instance
 try {
   if(key || process.argv.slice(2).some(id=>id!=='-'))installationAuthority(instanceDirectory({create:false}))
   instance = acquireComponentOwner(instanceDirectory(),{role:'engine'})
-  const selection = selectPackages(discoverInstallation(), process.argv.slice(2))
+  const args=process.argv.slice(2)
+  let selection,payloadRoot=engineRoot
+  if(args[0]==='--local-edition'){
+    if(args.length!==2 && !(args.length===4 && args[2]==='--expected-head' && /^[a-f0-9]{64}$/.test(args[3])))throw Error('ADMISSION_INVALID')
+    const edition=args[1],reader=openAdmission({stateDirectory:instanceDirectory({create:false}),owner:instance,requiredDomain:'local-operator'})
+    const resolved=reader.resolveLocal(edition)
+    if(args[3] && args[3]!==resolved.sha256)throw Error('ADMISSION_STALE')
+    payloadRoot=resolved.root
+    const node=join(payloadRoot,'nodes',edition)
+    const binding=JSON.parse(installedFile(node,'node.json').text)
+    const entry=item=>({root:dirname(join(node,item.file)),descriptor:basename(item.file)})
+    const application=entry(binding.application)
+    reader.check({edition,action:'discovery',caller:join(application.root,application.descriptor)},resolved)
+    const identity=binding.agent.identity.split('@')
+    selection={localEdition:edition,localHead:resolved,application,definitions:[entry(binding.agent)],
+      assignment:{primary_agent:{agent_id:identity[0],definition_version:identity[1]}}}
+  }else selection=selectPackages(discoverInstallation(),args)
   if(instance.generation){
     for(const pkg of [selection.application,...selection.definitions].filter(Boolean)){
-      if(realpathSync(pkg.root)!==pkg.root || !pkg.root.startsWith(engineRoot+sep))
+      if(realpathSync(pkg.root)!==pkg.root || !pkg.root.startsWith(payloadRoot+sep))
         throw Error('Selected package is outside the owned component generation')
     }
   }

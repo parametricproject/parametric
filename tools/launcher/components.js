@@ -1,3 +1,4 @@
+import {localNodeCommands} from './local-nodes.js'
 import {installationPolicy,refreshDiagnostic,securityNotice,securityPanel} from './security-status.js'
 import {execFile} from 'node:child_process'
 import {existsSync,lstatSync,readFileSync,realpathSync} from 'node:fs'
@@ -73,11 +74,14 @@ export function componentCommands(installation,view,report,owns,trace=()=>{}){
         const edition=parsed.edition
         throw Object.assign(Error('Component withdrawn'),{withdrawnEdition:edition})
       }
+      if(args[0].startsWith('local-'))throw Error('Local Node management failed. Inspect local Nodes before continuing.')
       const detail=parsed?.error
       if(typeof detail==='string' && detail.length<=500 && !/[\p{Cc}\p{Cf}]/u.test(detail))throw Error(detail)
       throw Error('Component maintenance failed. Inspect component inventory before retrying.')
     }
   }
+
+  const local=localNodeCommands(invoke,view,owns)
 
   async function availability(pin,source){
     const selection=componentSelection(installation)
@@ -99,6 +103,18 @@ export function componentCommands(installation,view,report,owns,trace=()=>{}){
   }
 
   return async function components(action,arg,value,offerReview){
+    if(action==='local'){
+      if(!arg)return local.list()
+      if(arg==='review')return local.review(value)
+      if(arg==='evidence')return local.evidence(value)
+      if(['activate','revoke'].includes(arg))return local.reviewChange(arg,value)
+      if(['trust','confirm'].includes(arg))return local.confirm(arg,value)
+      throw Error('Use c local to inspect local Nodes.')
+    }
+    if(action==='import'){
+      if(arg)return local.stage(arg)
+      return {prompts:['Absolute path to the unsigned Core Node ZIP'],submit:([path])=>local.stage(path)}
+    }
     if(action==='security'){securityPanel(view,installationPolicy(),installation);return}
     if(action==='refresh'){
       const requireInstalled=()=>{
@@ -125,8 +141,8 @@ export function componentCommands(installation,view,report,owns,trace=()=>{}){
         }
       }
     }
-    if(action==='dismiss'){proposal=undefined;return}
-    if(action==='back'){proposal=undefined;review=undefined;return}
+    if(action==='dismiss'){proposal=undefined;if(arg!=='keep-local')local.dismiss();return}
+    if(action==='back'){local.dismiss();proposal=undefined;review=undefined;return}
     if(action==='browse'){
       review=undefined
       const inventory=await invoke(['inventory'])
@@ -144,12 +160,12 @@ export function componentCommands(installation,view,report,owns,trace=()=>{}){
       if(!frozen?.offers.some(row=>row.edition===arg))throw Error('Available Nodes changed. Browse again.')
       return components('add',arg,frozen.pin+' '+frozen.source,frozen)
     }
-    if(action==='cancel'){job?.abort();proposal=undefined;review=undefined;return}
+    if(action==='cancel'){local.dismiss();job?.abort();proposal=undefined;review=undefined;return}
     if(!action || action==='inventory'){
       const inventory=await invoke(['inventory'])
       const plans=inventory.proposals??[]
       const notice=securityNotice(installationPolicy())
-      const actions=[{label:'Browse Nodes',command:'c browse'},{label:'Security status',command:'c security'},...plans.map(plan=>({
+      const actions=[{label:'Browse official Nodes',command:'c browse'},{label:'Import Node ZIP',command:'c import'},{label:'Local development Nodes',command:'c local'},{label:'Security status',command:'c security'},...plans.map(plan=>({
         label:'Review '+(changes(plan).join(', ') || plan.generation.slice(0,12)),command:'c activate '+plan.generation
       })),...(inventory.previous?[{label:'Review rollback',command:'c rollback'}]:[])]
       view('Components',[

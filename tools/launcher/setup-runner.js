@@ -80,7 +80,7 @@ function invoke(node,action,values,expected,signal){
       }else if(code===0 && !endedBy && reply?.result)resolve(reply.result)
       else reject(Error(reply?.reason??'Setup helper stopped without a result. Inspect with 2 and check the reviewed Node installation.'))
     })
-    worker.send({id:node.id,binding:node.binding,action,values,expected},error=>{if(error)cancel()})
+    worker.send({id:node.id,binding:node.binding,domain:node.domain,receipt:node.receipt,head:node.head,action,values,expected},error=>{if(error)cancel()})
   })
 }
 export function runSetup(node,action,values,expected,signal){

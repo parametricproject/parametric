@@ -1,5 +1,7 @@
 """Stage reviewed software and switch a complete selection under Engine maintenance ownership."""
 import argparse
+import base64
+import datetime
 from contextlib import contextmanager
 import ctypes
 import fcntl
@@ -849,6 +851,138 @@ def official_offers(cur, index_pin):
     return result
 
 
+def verified_json(folder,pin):
+    identifier(pin)
+    raw=objects.limited_file(folder/pin,8*1024**2,cached=True)
+    require(objects.digest(raw)==pin,'Local record digest mismatch')
+    return objects.decode(raw)
+
+
+def local_data(status):
+    if not status['status']:
+        return {},{},{}
+    packet=verified_json(STATE/'local-admission',status['status']['sha256'])
+    index=verified_json(STORE/'local/indexes',packet['index_sha256'])
+    require(index['installation']==status['installation'],'Local installation mismatch')
+    rows=verified_json(STORE/'local/decisions',index['decisions_sha256'])
+    return rows,packet['subjects'],packet['history']
+
+
+def local_manager(args,cur):
+    local=objects.private_dir(STORE/'local',create=True)
+    head=local_kernel(cur,'local-status')
+    context=dict(generation=cur['current'],official_sha256=cur['policy']['sha256'],local_base=head['base'] or '-')
+    rows,subjects,history=local_data(head)
+    if args.command=='local-inventory':
+        return dict(context=context,decisions=[{k:r[k] for k in ('edition','receipt','zip_sha256','state')} for r in rows.values()])
+    require([args.generation,args.official_sha256,args.local_base]==list(context.values()),'Reviewed local context changed')
+    op=args.command
+    pending=objects.private_dir(local/'pending',create=True)
+    indexes=objects.private_dir(local/'indexes',create=True)
+    decisions=objects.private_dir(local/'decisions',create=True)
+    generations=objects.private_dir(local/'generations',create=True)
+    def blob(folder,data,suffix=''):
+        pin=objects.digest(data)
+        replace(folder/(pin+suffix),data,0o400)
+        return pin
+    def crypto(*cmd):
+        process=subprocess.run([trusted_program('openssl'),*cmd],capture_output=True,env=clean_env(),timeout=30)
+        require(process.returncode==0,'Local operator signing operation failed')
+        return process.stdout
+    key=local/'operator-ed25519.pem'
+    if op=='local-trust':
+        item=objects.review_local_zip(STORE,args.target)
+        ed=item['edition']
+        require(item['receipt']==args.receipt and item['details']['evidence_sha256']==args.evidence,'Package or evidence changed since review')
+        official=verified_json(STATE/'component-policy',context['official_sha256'])
+        require(all(v['edition']!=ed and k!=args.receipt for k,v in official['history'].items()),'Official identity reserved')
+        require(ed not in rows or rows[ed]['state']=='revoked' and rows[ed]['receipt']==args.receipt,'Edition already managed')
+        rows[ed]=dict(edition=ed,receipt=args.receipt,zip_sha256=args.target,evidence=args.evidence,state='trusted')
+    else:
+        ed=args.target
+        require(ed in rows and rows[ed]['receipt']==args.receipt,'Review the exact local receipt')
+        row=rows[ed]
+        require(row['state'] in (('trusted',) if op=='local-activate' else ('trusted','active')),'Local decision changed')
+        row['state']='active' if op=='local-activate' else 'revoked'
+    if not head['authority']:
+        require(op=='local-trust','Missing local authority')
+        if not key.exists():
+            replace(key,crypto('genpkey','-algorithm','ed25519'))
+        secure(key)
+        der=crypto('pkey','-in',key,'-pubout','-outform','DER')
+        descriptor=dict(format=1,issuer='Installation operator',mode='standalone-operator',
+                        scope='local/'+head['installation']+'/'+str(head['sequence']+1),
+                        root_sha256=objects.digest(der),spki=base64.b64encode(der).decode())
+        pin=blob(pending,objects.document(descriptor))
+        head=local_kernel(cur,'local-enroll',cur['current'],context['official_sha256'],context['local_base'],pin)
+    secure(key)
+    rev=(head['status'] or {}).get('revision',0)+1
+    row=rows[ed]
+    event_pin=objects.digest(objects.document(dict(operation=op,context=context,review=row)))
+    if op=='local-activate':
+        ev=verified_json(STORE/'local-staging/evidence',row['evidence'])
+        entry={k:ev[k] for k in ('product_receipt_sha256','binding_sha256','assignment','catalog','files','callers','requirements','assessment_sha256','native_boundary_sha256')}
+        term={'kind':'persistent'}
+        entry.update(producer='Local package review',reviewer='Installation operator',disposition='admitted',owner_disposition_sha256=event_pin,validity=term)
+        events=history.setdefault(row['receipt'],dict(edition=ed,events=[]))['events']
+        event=dict(revision=rev,action='reinstate' if events else 'admit',disposition_sha256=event_pin,validity=term)
+        if events:event['withdrawn_revision']=events[-1]['revision']
+        events.append(event)
+        subjects[ed]=entry
+    elif op=='local-revoke' and subjects.get(ed,{}).get('disposition')=='admitted':
+        history[row['receipt']]['events'].append(dict(revision=rev,action='withdraw',disposition_sha256=event_pin))
+        subjects[ed]=dict(product_receipt_sha256=row['receipt'],disposition='withdrawn',owner_disposition_sha256=event_pin)
+    active={ed:{'receipt':r['receipt']} for ed,r in rows.items() if r['state']=='active'}
+    idx=dict(format=1,installation=head['installation'],nodes=active,decisions_sha256=blob(decisions,objects.document(rows)))
+    indexpin=blob(indexes,objects.document(idx))
+    final=generations/indexpin
+    if not final.exists():
+        with tempfile.TemporaryDirectory(dir=generations) as tmp:
+            target=Path(tmp)/'generation';target.mkdir(mode=0o700)
+            nodes=target/'nodes';nodes.mkdir(mode=0o700)
+            for edition in active:
+                r=rows[edition];cache=STORE/'local-staging'
+                with objects.regular_file(cache/r['zip_sha256'],cached=True) as src, ZipFile(src) as z:
+                    raw=z.read(next(n for n in z.namelist() if n.count('/')==1 and n.endswith('/product.json')))
+                objects.materialize_local_node(cache,dict(receipt=r['receipt'],productJson=raw.decode()),edition,nodes)
+                measured={str(f.relative_to(target)):objects.digest(f.read_bytes()) for f in (nodes/edition).rglob('*') if f.is_file()}
+                require(measured==subjects[edition]['files'],'Local payload differs from review evidence')
+            nodes.chmod(0o500);os.rename(target,final);final.chmod(0o500);sync_dir(generations)
+    official=verified_json(STATE/'component-policy',context['official_sha256'])
+    packet=dict(format=2,reader=2,issuer=head['authority']['issuer'],scope=head['authority']['scope'],purpose='operator',revision=rev,
+                issued_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='milliseconds').replace('+00:00','Z'),
+                index_sha256=indexpin,subjects=subjects,history=history,common_files=official['common_files'],verifier_sha256=official['verifier_sha256'])
+    data=objects.document(packet);pin=blob(pending,data)
+    with tempfile.NamedTemporaryFile(dir=pending) as msg:
+        msg.write(b'parametric-admission/v2\0standalone-operator\0'+data);msg.flush()
+        signature=crypto('pkeyutl','-sign','-rawin','-inkey',key,'-in',msg.name)
+    sig=blob(pending,signature,'.sig')
+    local_kernel(cur,'local-promote',cur['current'],context['official_sha256'],head['base'],pin,sig)
+    return dict(state=row['state'],edition=ed,receipt=row['receipt'])
+
+
+def local_kernel(cur, command, *arguments):
+    check_tree(root(cur['current']),plan(cur['current']))
+    reply = subprocess.run([trusted_program('node'),root(cur['current'])/'tools/engine/component-admin.js',
+                            command,*arguments],env=clean_env(),capture_output=True,timeout=45)
+    require(reply.returncode==0 and 0<len(reply.stdout)<=objects.MAX_INDEX,'Local Kernel unavailable')
+    result = json.loads(reply.stdout)
+    require(isinstance(result,dict),'Invalid local Kernel response')
+    code = result.get('error')
+    if code is not None:
+        raise ValueError(code if isinstance(code,str) and re.fullmatch(r'ADMISSION_[A-Z_]{1,48}',code)
+                         else 'Local Kernel refused')
+    return result
+
+
+def local_context(cur):
+    status = local_kernel(cur,'local-status')
+    require('base' in status and (status['base'] is None or objects.matches(objects.HASH,status['base'])),
+            'Invalid local Kernel head')
+    require(selection(for_inspection=True)==cur,'Selection changed since review')
+    return dict(generation=cur['current'],official_sha256=cur['policy']['sha256'],local_base=status['base'] or '-')
+
+
 def query_offers(tree, cur, index_pin):
     proc = subprocess.run([trusted_program('node'), tree/'tools/engine/component-admin.js', 'offers', index_pin],
                           capture_output=True, env=clean_env(), timeout=45)
@@ -970,6 +1104,22 @@ def main():
     status.add_argument('source')
     status.add_argument('digest',type=identifier)
     status.add_argument('--signature',type=Path)
+    evidence = commands.add_parser('local-evidence')
+    evidence.add_argument('source',type=Path)
+    evidence.add_argument('digest',type=identifier)
+    evidence.add_argument('receipt',type=identifier)
+    commands.add_parser('local-inventory')
+    for op in ('local-trust','local-activate','local-revoke'):
+        cmd=commands.add_parser(op)
+        cmd.add_argument('target')
+        for name in ('receipt','generation','official_sha256'):
+            cmd.add_argument(name,type=identifier)
+        cmd.add_argument('local_base')
+        if op=='local-trust':cmd.add_argument('evidence',type=identifier)
+    commands.add_parser('local-context')
+    commands.add_parser('local-list')
+    commands.add_parser('local-review').add_argument('digest',type=identifier)
+    commands.add_parser('local-stage').add_argument('source',type=Path)
     refresh = commands.add_parser('refresh-offline')
     refresh.add_argument('source',type=Path)
     refresh.add_argument('digest',type=identifier)
@@ -1036,8 +1186,20 @@ def main():
             return stage_security_status(args.source,args.digest,args.signature)
         # Preparation materializes inert bytes. Only a compatible Engine owner
         # can validate a protected target and commit a format-2 transition.
-        cur = selection(for_inspection=args.command in ('init','prepare','activate','rollback','repair','establish-provenance','refresh-offline'))
+        cur = selection(for_inspection=args.command.startswith('local-') or args.command in ('init','prepare','activate','rollback','repair','establish-provenance','refresh-offline'))
         current_caller(cur['current'])
+        if args.command in ('local-inventory','local-trust','local-activate','local-revoke'):
+            return local_manager(args,cur)
+        if args.command == 'local-context':
+            return local_context(cur)
+        if args.command == 'local-evidence':
+            return objects.local_evidence(STORE,args.source,args.digest,args.receipt)
+        if args.command == 'local-review':
+            return objects.review_local_zip(STORE,args.digest)
+        if args.command == 'local-list':
+            return objects.list_local_zips(STORE)
+        if args.command == 'local-stage':
+            return objects.stage_local_zip(STORE,args.source)
         if args.command == 'refresh-offline':
             return refresh_offline(args,cur)
         if args.command == 'establish-provenance':

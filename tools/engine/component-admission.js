@@ -12,6 +12,7 @@ import {acquireComponentOwner,assertCurrentComponent,assertPolicyOwner,inspectRe
 import {loadModulePackage} from '../../areas/C-application-execution/module-loader.js'
 import {loadAgentPackages} from '../../areas/D-agent-definition/definition-loader.js'
 import {validateSnapshot,snapshotWithdrawals} from './admission-snapshot.js'
+import {localPolicy,localDependencies} from './local-admission.js'
 import {verifyStatus} from './installation-authority.js'
 import {instanceDirectory} from './state.js'
 
@@ -202,7 +203,7 @@ export function openAdmission({stateDirectory=instanceDirectory({create:false}),
     return sel
   }
   function authority(){
-    try{return installationAuthority(stateDirectory,requiredDomain)}catch{fail('ADMISSION_AUTHORITY')}
+    try{return installationAuthority(stateDirectory,requiredDomain==='local-operator'?'official-pnap':requiredDomain)}catch{fail('ADMISSION_AUTHORITY')}
   }
   function publicAuthority(a){return {mode:a.value.mode,root_sha256:a.value.root_sha256}}
   function readBytes(dir,name,limit){
@@ -557,50 +558,122 @@ export function openAdmission({stateDirectory=instanceDirectory({create:false}),
     if(entryPresent(intentPath)){unlinkSync(intentPath);syncDir(policyDir)}
     return stamp
   }
+  const localRoute=requiredDomain==='local-operator'
+  function officialIndex(v){
+    planFor(store,v.selected,v.status)
+    return file(store,'indexes/'+v.status.index_sha256,v.status.index_sha256,true)
+  }
+  function officialAt(receipt,v){
+    // Only previously authenticated positive inventory for the exact receipt
+    // can establish what bytes the interdiction covers. Never use a local row.
+    const candidates=[v.status]
+    for(const pin of readdirSync(policyDir).filter(name=>hex.test(name))){
+      if(pin===v.stamp.sha256)continue
+      const bytes=readBytes(policyDir,pin,maxBytes)
+      need(hash(bytes)===pin,'ADMISSION_FLOOR')
+      const s=parseStatus(bytes)
+      signed(authority(),s,bytes,signature(policyDir,pin))
+      if(s.revision<v.stamp.revision)candidates.push(s)
+    }
+    const inventories=candidates.flatMap(s=>Object.values(s.subjects).filter(row=>
+      row.product_receipt_sha256===receipt && row.disposition==='admitted' && row.files && hex.test(row.binding_sha256)))
+    return inventories.length?Object.fromEntries(inventories.flatMap((r,i)=>Object.entries(r.files).map(([k,v])=>[i+'/'+k,v]))):null
+  }
+  function official(){
+    const v=current()
+    need(v.authority.mode==='official-pnap' && v.selected===target && v.status.format===2,'ADMISSION_AUTHORITY')
+    need(v.status.common_files['tools/engine/component-admission.js']===executingReader,'ADMISSION_REQUIREMENT')
+    for(const member of ['tools/engine/local-admission.js','tools/engine/installation-authority.js']){
+      need(hex.test(v.status.common_files[member]),'ADMISSION_REQUIREMENT')
+      file(root,member,v.status.common_files[member])
+    }
+    return v
+  }
+  const local=localPolicy({stateDirectory,store,need,hash,readBytes,writeBytes:writeAtomicBytes,sync:syncDir,parseStatus,
+    official,officialIndex,officialAt,ownerCheck(generation){
+      assertPolicyOwner(owner,stateDirectory,['setup'])
+      need(root===engineRoot && owner.generation===generation,'ADMISSION_STALE')
+    }})
+  const effective=(edition,expectedHead)=>localRoute?local.view(edition,expectedHead):current()
+  function resolveLocal(edition){
+    return guard(()=>{
+      need(localRoute,'ADMISSION_AUTHORITY')
+      const v=local.view(edition),row=v.status.subjects[edition]
+      need(!v.withdrawn,'ADMISSION_WITHDRAWN')
+      need(termState(row,v.at)!=='expired','ADMISSION_EXPIRED')
+      const path='nodes/'+edition+'/node.json'
+      file(v.payloadRoot,path,row.binding_sha256,true)
+      return {edition,root:v.payloadRoot,receipt_sha256:row.product_receipt_sha256,binding_sha256:row.binding_sha256,authority:v.authority,...v.stamp}
+    })
+  }
+  function localEditions(){
+    return guard(()=>{
+      need(localRoute,'ADMISSION_AUTHORITY')
+      return Object.keys(local.view().status.subjects).filter(id=>inspect(id).disposition==='admitted').sort()
+    })
+  }
   function checkSubject({edition,action,caller},expectedHead,releasedInvocation){
     return guard(()=>{
-      const {status,stamp,selected,at}=current()
+      const {status,stamp,selected,at,payloadRoot=root,selectedReceipts,withdrawn}=effective(edition,expectedHead)
+      if(localRoute)need(!withdrawn,'ADMISSION_WITHDRAWN')
       if(expectedHead)need(stamp.sha256===expectedHead.sha256 && stamp.revision===expectedHead.revision,'ADMISSION_STALE')
       need(actions.has(action) && /^[a-z][a-z0-9.-]*@[a-zA-Z0-9.-]+$/.test(edition) && Object.hasOwn(status.subjects,edition),'ADMISSION_SUBJECT')
       need(selected===target || action==='activate','ADMISSION_STALE')
-      const plan=planFor(store,target,status)
+      const plan=localRoute?null:planFor(store,target,status)
       const subject=status.subjects[edition]
-      need(!plan.withdrawn.includes(edition) && plan.selected[edition]===subject.product_receipt_sha256,'ADMISSION_SUBJECT')
+      need(localRoute?selectedReceipts[edition]?.receipt===subject.product_receipt_sha256:
+        !plan.withdrawn.includes(edition) && plan.selected[edition]===subject.product_receipt_sha256,'ADMISSION_SUBJECT')
       need(!inspectReader(stateDirectory,{releasedInvocation}).holds,'ADMISSION_HOLD')
       need(subject.disposition==='admitted','ADMISSION_WITHDRAWN')
       if(status.format===2)need(termState(subject,at)!=='expired','ADMISSION_EXPIRED')
       requireSubject(status,subject)
       const prefix='nodes/'+edition+'/'
       const pins=subject.files
-      const path=relative(root,caller)
-      need(join(root,path)===caller && subject.callers?.[action]?.includes(path) && (Object.hasOwn(pins,path) || Object.hasOwn(status.common_files,path)),'ADMISSION_CALLER')
+      const localCaller=localRoute && caller.startsWith(payloadRoot+'/')
+      const callerRoot=localCaller?payloadRoot:root
+      const path=relative(callerRoot,caller)
+      if(localRoute){
+        need(Object.keys(pins).every(k=>k.startsWith(prefix)),'ADMISSION_SUBJECT')
+        need(localCaller?Object.hasOwn(pins,path):Object.hasOwn(status.common_files,path),'ADMISSION_CALLER')
+        // Forbid unmeasured Node module lookup outside the scoped tree. The
+        // package may vendor its dependencies inside its measured edition.
+        for(let dir=join(payloadRoot,'nodes');;dir=dirname(dir)){
+          need(!entryPresent(join(dir,'node_modules')) && !entryPresent(join(dir,'package.json')),'ADMISSION_SUBJECT')
+          if(dir==='/')break
+        }
+      }
+      need(join(callerRoot,path)===caller && subject.callers?.[action]?.includes(path) && (Object.hasOwn(pins,path) || Object.hasOwn(status.common_files,path)),'ADMISSION_CALLER')
       need(status.common_files && Object.keys(status.common_files).length>0,'ADMISSION_SUBJECT')
       const commonDirs=['tools','areas','node_modules'].filter(dir=>existsSync(join(root,dir)))
-      checkMembers(root,[...commonDirs,prefix.slice(0,-1)],status.common_files,pins,prefix)
+      if(localRoute){
+        checkMembers(root,commonDirs,status.common_files,{},'')
+        checkMembers(payloadRoot,[prefix.slice(0,-1)],{},pins,'')
+      }else checkMembers(root,[...commonDirs,prefix.slice(0,-1)],status.common_files,pins,prefix)
       for(const [name,digest] of [...Object.entries(status.common_files),...Object.entries(pins)]){
         need(hex.test(digest))
         // Immutable generation. Reuse a byte measurement only while identity,
         // contents, permissions and trusted resolution still match.
-        const full=safePath(root,name)
+        const base=localRoute && Object.hasOwn(pins,name)?payloadRoot:root
+        const full=safePath(base,name)
         const stat=lstatSync(full,{bigint:true})
         const token=[digest,stat.dev,stat.ino,stat.ctimeNs,stat.size].join('/')
-        if(measured.get(name)!==token){file(root,name,digest);measured.set(name,token)}
+        if(measured.get(full)!==token){file(base,name,digest);measured.set(full,token)}
       }
       need(hex.test(subject.product_receipt_sha256) && pins[prefix+'.product-digest']===hash(Buffer.from(subject.product_receipt_sha256)),'ADMISSION_SUBJECT')
       need(hex.test(subject.binding_sha256) && pins[prefix+'node.json']===subject.binding_sha256,'ADMISSION_SUBJECT')
-      const binding=file(root,prefix+'node.json',subject.binding_sha256,true)
+      const binding=file(payloadRoot,prefix+'node.json',subject.binding_sha256,true)
       need(binding.id+'@'+binding.version===edition && subject.assignment?.role==='primary' &&
         binding.agent.identity===subject.assignment.id+'@'+subject.assignment.version,'ADMISSION_SUBJECT')
       for(const key of ['application','agent','panel']){
         const item=binding[key]
         need(hex.test(item.sha256) && pins[prefix+item.file]===item.sha256,'ADMISSION_SUBJECT')
         if(key==='panel')continue
-        const pkg=file(root,prefix+item.file,item.sha256,true)
+        const pkg=file(payloadRoot,prefix+item.file,item.sha256,true)
         need(pkg.id+'@'+pkg.version===item.identity && (key!=='agent' || pkg.role==='primary'),'ADMISSION_SUBJECT')
         for(const r of pkg.resources)need(hex.test(r.sha256) && pins[join(dirname(prefix+item.file),r.path)]===r.sha256,'ADMISSION_SUBJECT')
       }
       need(same([...binding.capabilities].sort(),Object.keys(subject.catalog).sort()),'ADMISSION_SCHEMA')
-      const final=current()
+      const final=effective(edition,stamp)
       need(final.selected===selected && same(final.stamp,stamp),'ADMISSION_STALE')
       if(status.format===2)need(termState(subject,final.at)!=='expired','ADMISSION_EXPIRED')
       return {edition,...stamp}
@@ -704,11 +777,11 @@ export function openAdmission({stateDirectory=instanceDirectory({create:false}),
     need(ownerCheck()==='engine' && request.action==='connect' && !probing,'ADMISSION_CALLER')
     check(request,stamp)
     const signal=AbortSignal.timeout(45000)
-    const {status,authority}=current()
-    const member=authority.mode==='official-pnap'?'tools/launcher/engine-readiness.js':status.subjects[request.edition].readiness_member
+    const {status,authority,payloadRoot=root}=effective(request.edition)
+    const member=localRoute || authority.mode==='official-pnap'?'tools/launcher/engine-readiness.js':status.subjects[request.edition].readiness_member
     need(typeof member==='string' && (Object.hasOwn(status.common_files,member) ||
       Object.hasOwn(status.subjects[request.edition].files,member)),'ADMISSION_REQUIREMENT')
-    const hook=safePath(root,member)
+    const hook=safePath(localRoute && Object.hasOwn(status.subjects[request.edition].files,member)?payloadRoot:root,member)
     let live=true
     function checkResource(action,caller){
       need(live && !signal.aborted && ['connect','import','panel','inspect'].includes(action),'ADMISSION_CALLER')
@@ -719,13 +792,13 @@ export function openAdmission({stateDirectory=instanceDirectory({create:false}),
       checkResource('connect',hook)
       const {checkSelectedNative}=await import(pathToFileURL(hook).href)
       checkResource('connect',hook)
-      const binding=file(root,'nodes/'+request.edition+'/node.json',null,true)
-      const bindingDigest=hash(readFileSync(join(root,'nodes',request.edition,'node.json')))
+      const binding=file(payloadRoot,'nodes/'+request.edition+'/node.json',null,true)
+      const bindingDigest=hash(readFileSync(join(payloadRoot,'nodes',request.edition,'node.json')))
       need(binding.id+'@'+binding.version===request.edition,'ADMISSION_SUBJECT')
-      const result=await checkSelectedNative({edition:request.edition,binding:bindingDigest,check:checkResource,signal})
+      const result=await checkSelectedNative({edition:request.edition,binding:bindingDigest,check:checkResource,signal,...(localRoute && {authority:'local-operator',expectedHead:{revision:stamp.revision,sha256:stamp.sha256}})})
       checkResource('connect',request.caller)
       need(result?.state==='qualified','ADMISSION_NATIVE')
-      return {nativeReadiness:'qualified',securityEdition:request.edition,securityHead:{revision:stamp.revision,sha256:stamp.sha256}}
+      return {nativeReadiness:'qualified',...(localRoute && {securityAuthority:'local-operator',securityReceipt:status.subjects[request.edition].product_receipt_sha256}),securityEdition:request.edition,securityHead:{revision:stamp.revision,sha256:stamp.sha256}}
     })().finally(()=>{live=false;probing=false})
     let onAbort
     try{
@@ -737,7 +810,7 @@ export function openAdmission({stateDirectory=instanceDirectory({create:false}),
   }
   function verifyRuntime(request,expected,selected,module){
     const stamp=check(request,expected)
-    const {status,stamp:currentHead}=current()
+    const {status,stamp:currentHead}=effective(request.edition)
     const rows=status.subjects[request.edition].catalog
     const caps=selected.catalog.capabilities
     need(same(currentHead,{revision:stamp.revision,sha256:stamp.sha256}),'ADMISSION_STALE')
@@ -755,18 +828,18 @@ export function openAdmission({stateDirectory=instanceDirectory({create:false}),
   }
   function inspect(edition){
     try{
-      const {status,stamp,withdrawals,authority,at}=current()
-      const plan=planFor(store,target,status)
-      need(Object.hasOwn(plan.selected,edition),'ADMISSION_SUBJECT')
-      if(withdrawnReceipt(edition,plan.selected[edition],status,withdrawals)){
+      const {status,stamp,withdrawals,authority,at,selectedReceipts,withdrawn}=effective(edition)
+      const plan=localRoute?null:planFor(store,target,status)
+      if(!localRoute)need(Object.hasOwn(plan.selected,edition),'ADMISSION_SUBJECT')
+      if(localRoute?withdrawn:withdrawnReceipt(edition,plan.selected[edition],status,withdrawals)){
         return {edition,...stamp,authority,disposition:'withdrawn',code:'ADMISSION_WITHDRAWN'}
       }
       const subject=status.subjects[edition]
-      need(subject?.disposition==='admitted' && !plan.withdrawn.includes(edition),'ADMISSION_SUBJECT')
+      need(subject?.disposition==='admitted' && (localRoute?selectedReceipts[edition]?.receipt===subject.product_receipt_sha256:!plan.withdrawn.includes(edition)),'ADMISSION_SUBJECT')
       requireSubject(status,subject)
       const validity=status.format===2?{validity:subject.validity,validity_state:termState(subject,at)}:{}
       if(validity.validity_state==='expired')return {edition,...stamp,authority,...validity,disposition:'expired',code:'ADMISSION_EXPIRED'}
-      return {edition,...stamp,authority,...validity,disposition:'admitted',catalog:subject.catalog}
+      return {edition,...stamp,authority,...validity,disposition:'admitted',...(localRoute && {receipt_sha256:subject.product_receipt_sha256,binding_sha256:subject.binding_sha256}),catalog:subject.catalog}
     }catch(error){return {edition,disposition:'unavailable',code:admissionRefusal(error).error}}
   }
   function offers(index){
@@ -793,21 +866,38 @@ export function openAdmission({stateDirectory=instanceDirectory({create:false}),
   function reviewSubject(request,head){
     need(ownerCheck()==='engine','ADMISSION_CALLER')
     check({...request,action:'review'},head)
-    return structuredClone(current().status.subjects[request.edition])
+    return structuredClone(effective(request.edition).status.subjects[request.edition])
   }
+  function localStatus(){return guard(()=>{official();return local.status()})}
+  function changeLocal(...args){return guard(()=>local.change(...args))}
+  function attachDependencies(request,expected){
+    assertPolicyOwner(owner,stateDirectory,['engine','setup'])
+    const {edition}=request,stamp=checkSubject(request,expected)
+    const v=effective(edition,stamp),row=v.status.subjects[edition]
+    return localDependencies({root,payloadRoot:v.payloadRoot,edition,
+      files:row.files,common:v.status.common_files,measure:file,need,
+      fence(){
+        const now=effective(edition,stamp)
+        need(!now.withdrawn && termState(row,now.at)!=='expired','ADMISSION_EXPIRED')
+        need(!inspectReader(stateDirectory).holds,'ADMISSION_HOLD')
+      },
+    })
+  }
+  if(localRoute)return Object.freeze({attachDependencies,localStatus,changeLocal,localEditions,resolveLocal,reviewSubject,check,qualifyConnection,checkRelease,verifyRuntime,inspect})
   return Object.freeze({offers,historySource,reviewSubject,check,qualifyConnection,validateTarget,confirmTarget,confirmRepair,checkRelease,verifyRuntime,promote,promotePending,refresh,inspect,inspectPolicy})
 }
 
 // Workers take the lock in the process performing the effect. No receipt is
 // passed from a parent process. Busy owners cause refusal. The checked callback
 // must recheck immediately before each effect after asynchronous preparation.
-export async function withAdmission(request,run,{requiredDomain}={}){
+export async function withAdmission(request,run,{requiredDomain,expectedHead}={}){
   const stateDirectory=instanceDirectory({create:false})
   const owner=acquireComponentOwner(stateDirectory,{role:'setup',requireExisting:true})
   try{
     const reader=openAdmission({stateDirectory,owner,requiredDomain})
     const check=expected=>{owner.assertOwned();return reader.check(request,expected)}
-    const stamp=check()
-    return await run(()=>check(stamp))
+    const stamp=check(expectedHead)
+    const hooks=requiredDomain==='local-operator'?reader.attachDependencies(request,stamp):null
+    try{return await run(()=>check(stamp))}finally{hooks?.deregister()}
   }finally{owner.close()}
 }

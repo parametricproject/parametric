@@ -61,7 +61,7 @@ export function securityPanel(view,policy,root){
     'Use c refresh with the official offline packet, its detached signature and an independently authenticated status SHA-256.',
     'If bootstrap cannot verify the existing installation, preserve it and inspect m recovery with the compatible reader.')
   view('Installation security',lines.join('\n'),[{label:'Refresh from packet',command:'c refresh'},
-    {label:'Component inventory',command:'c inventory'},{label:'Inspect recovery',command:'m recovery'}])
+    {label:'Component inventory',command:'c inventory'},{label:'Local development trust',command:'c local'},{label:'Inspect recovery',command:'m recovery'}])
 }
 
 const refreshReasons=new Map([

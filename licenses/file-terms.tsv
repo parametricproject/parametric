@@ -2,10 +2,13 @@ path	terms
 .opencode/plugins/parametric-cordis.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 LICENSE	Apache-2.0 license text and original notice
 LICENSING.md	Project license/notice and governance text; preserve upstream exceptions
+LOCAL-NODES.md	CC BY 4.0 original prose
 NOTICE	Project license/notice and governance text; preserve upstream exceptions
 OFFICIAL-IDENTITY.md	Project license/notice and governance text; preserve upstream exceptions
 README.md	CC-BY-4.0 eligible original prose; preserve third-party terms
+RELEASE-NOTES.md	CC BY 4.0 original prose
 SECURITY.md	CC-BY-4.0 eligible original prose; preserve third-party terms
+START_HERE.md	CC BY 4.0 original prose
 areas/A-ai-orchestration/engine-selection.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/A-ai-orchestration/goose/custom_local_qwen_vision.json	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/A-ai-orchestration/goose/designer-context.js	Apache-2.0 original software/configuration; retain embedded third-party terms
@@ -62,11 +65,11 @@ areas/C-application-execution/gimp/catalog.js	Apache-2.0 original software/confi
 areas/C-application-execution/gimp/engine-package.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/C-application-execution/gimp/inputs.json	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/C-application-execution/gimp/module.package.json	Apache-2.0 original software/configuration; retain embedded third-party terms
-areas/C-application-execution/gimp/native-client.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/C-application-execution/gimp/native/COPYING	GPL-3.0-or-later plug-in; preserve upstream license and provenance
 areas/C-application-execution/gimp/native/PROVENANCE.md	GPL-3.0-or-later plug-in; preserve upstream license and provenance
 areas/C-application-execution/gimp/native/enroll.py	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/C-application-execution/gimp/native/parametric-gimp.py	GPL-3.0-or-later plug-in; preserve upstream license and provenance
+areas/C-application-execution/gimp/native-client.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/C-application-execution/gimp/node-product.json	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/C-application-execution/gimp/qualification-panel.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 areas/C-application-execution/kicad/README.md	CC-BY-4.0 original prose, Apache-2.0 original samples; preserve prior grants and quotations
@@ -144,11 +147,13 @@ contracts/verification/v1/README.md	Apache-2.0
 contracts/verification/v1/examples/fully-constrained-sketch.example.json	Apache-2.0
 contracts/verification/v1/verification-request.schema.json	Apache-2.0
 contracts/verification/v1/verification-response.schema.json	Apache-2.0
+distribution/engine.json	Apache-2.0 original software/configuration; retain embedded third-party terms
 distribution/launcher-product.json	Apache-2.0 original software and package data
 distribution/launcher.json	Apache-2.0 original software and package data
 distribution/node-source-map.tsv	Apache-2.0 original software and package data
 distribution/opencode.json	Apache-2.0 original software and package data
 distribution/rebuild-component.py	Apache-2.0 original software and package data
+distribution/rebuild-qualified.py	Apache-2.0 original software/configuration; retain embedded third-party terms
 editions/gimp@0.1.0-dev.2/node.json	Apache-2.0 original software and package data
 editions/kicad@0.1.0-dev.2/node.json	Apache-2.0 original software and package data
 editions/kicad@0.1.0-dev.3/areas/C-application-execution/kicad/README.md	CC-BY-4.0 original prose, Apache-2.0 original samples; preserve prior grants and quotations
@@ -181,11 +186,11 @@ licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gim
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/engine-package.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/inputs.json	Apache-2.0 original software/configuration; retain embedded third-party terms
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/module.package.json	Apache-2.0 original software/configuration; retain embedded third-party terms
-licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native-client.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native/COPYING	GPL-3.0-or-later plug-in; preserve upstream license and provenance
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native/PROVENANCE.md	GPL-3.0-or-later plug-in; preserve upstream license and provenance
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native/enroll.py	Apache-2.0 original software/configuration; retain embedded third-party terms
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native/parametric-gimp.py	GPL-3.0-or-later plug-in; preserve upstream license and provenance
+licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/native-client.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/node-product.json	Apache-2.0 original software/configuration; retain embedded third-party terms
 licenses/corresponding/gimp/gimp-source/source/areas/C-application-execution/gimp/qualification-panel.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 licenses/dependency-sources.json	License/provenance material; preserve terms and attribution identified by member
@@ -208,6 +213,7 @@ tools/engine/execution.js	Apache-2.0 original software/configuration; retain emb
 tools/engine/host-backend.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 tools/engine/installation-authority.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 tools/engine/launcher-control.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/engine/local-admission.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 tools/engine/operator-channel.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 tools/engine/package-files.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 tools/engine/recovery-admin.js	Apache-2.0 original software/configuration; retain embedded third-party terms
@@ -231,6 +237,7 @@ tools/launcher/engine-readiness.js	Apache-2.0 original software/configuration; r
 tools/launcher/harness-executable.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 tools/launcher/inference-readiness.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 tools/launcher/installed-nodes.js	Apache-2.0 original software/configuration; retain embedded third-party terms
+tools/launcher/local-nodes.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 tools/launcher/main.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 tools/launcher/maintenance.js	Apache-2.0 original software/configuration; retain embedded third-party terms
 tools/launcher/official-admission.js	Apache-2.0 original software/configuration; retain embedded third-party terms

@@ -1,5 +1,5 @@
 import {fileURLToPath} from 'node:url'
-import {officialReader,withOfficialAdmission} from './official-admission.js'
+import {nodeReader,withNodeAdmission} from './official-admission.js'
 import {isDeepStrictEqual} from 'node:util'
 import {installedNode} from './installed-nodes.js'
 import {decorateKiCad} from './bindings/kicad.js'
@@ -28,15 +28,15 @@ function result(raw,action){
   return view
 }
 process.umask(0o077)
-process.once('message',async({id,binding,action,values,expected})=>{
+process.once('message',async({id,binding,domain,receipt,head,action,values,expected})=>{
   let response
   try{
     const node=installedNode(id)
-    if(node.binding!==binding || !actions.includes(action))throw Error()
+    if(node.binding!==binding || node.domain!==(domain??'official-pnap') || node.receipt!==receipt || !isDeepStrictEqual(node.head,head) || !actions.includes(action))throw Error()
     const caller=fileURLToPath(node.panel)
-    await withOfficialAdmission({edition:id,action:'worker',caller:fileURLToPath(import.meta.url)},async recheck=>{
+    await withNodeAdmission(node,{edition:id,action:'worker',caller:fileURLToPath(import.meta.url)},async recheck=>{
       const stamp=recheck()
-      const reader=officialReader()
+      const reader=nodeReader(node)
       const verify=(action,path=caller)=>reader.check({edition:id,action,caller:path},stamp)
       const {policyHead,...reviewed}=expected??{}
       if(['start','enroll'].includes(action)){
@@ -46,7 +46,7 @@ process.once('message',async({id,binding,action,values,expected})=>{
       verify('panel')
       const panel=await import(node.panel)
       const base=panel.setupVersion===1?panel:await compatibilityPanel(node,panel,(path,action='connect')=>verify(action,path))
-      const api=base&&decorateKiCad(node,base,path=>verify('connect',path))
+      const api=node.domain==='local-operator'?base:base&&decorateKiCad(node,base,path=>verify('connect',path))
       if(!api){
         response={result:{legacy:true}}
       }else{

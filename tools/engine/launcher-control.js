@@ -1,5 +1,5 @@
 import {engineConnectorEnvironment} from '../../areas/A-ai-orchestration/engine-selection.js'
-import {requireOfficial} from '../launcher/official-admission.js'
+import {requireNode} from '../launcher/official-admission.js'
 import {createSessionPolicy} from '../launcher/session-policy.js'
 import {blockingInvocations,createInvocationStateStore} from '../../areas/B-integration-core/execution/invocation-state-store.js'
 import {harnessExecutable} from '../launcher/harness-executable.js'
@@ -56,9 +56,10 @@ export function engineControls(profiles) {
   const sessionPolicy=()=>runningStatus?.reviewPolicy && runningStatus?.sessionPolicy==='session-ask-block/v1'?policyChannel:undefined
   async function start([mode,...options],node) {
     if (owned) throw Error('Stop the owned Engine before changing selection')
-    if(mode!=='native' || !node)throw Error('Select a PNAP-admitted Node and use the native Engine.')
+    if(mode!=='native' || !node)throw Error('Select an official PNAP-admitted or locally trusted Node and use the native Engine.')
     if(options.length>1 || (options.length && options[0]!=='execute'))throw Error('Use 5 native or 5 execute.')
-    requireOfficial(node.id)
+    const subject=requireNode(node)
+    if(node.head && node.head.sha256!==subject.sha256)throw Error('Local trust changed. Select the edition again.')
     const execute=options[0]==='execute'
     const ids=[node.spec.application.identity,node.spec.agent.identity]
     const selection=selectPackages({applications:new Map([[ids[0],node.application]]),agents:new Map([[ids[1],node.agent]])},ids)
@@ -78,7 +79,7 @@ export function engineControls(profiles) {
     const parent = process.env.XDG_RUNTIME_DIR
     if (!parent) throw Error('XDG_RUNTIME_DIR is required')
     const ipc = mkdtempSync(join(parent,'parametric-ipc-'))
-    writeFileSync(join(ipc,'selected-node.json'),JSON.stringify({id:node.id}),{flag:'wx',mode:0o600})
+    writeFileSync(join(ipc,'selected-node.json'),JSON.stringify({id:node.id,domain:node.domain,binding:node.binding,receipt:node.receipt}),{flag:'wx',mode:0o600})
     const catalog={format:1,applications:[],agents:[]}
     const config=join(ipc,'config','parametric-platform')
     mkdirSync(config,{recursive:true,mode:0o700})
@@ -86,7 +87,7 @@ export function engineControls(profiles) {
       catalog[entry.pkg.kind==='application'?'applications':'agents'].push({root:entry.root,descriptor:entry.descriptor})
     }
     writeFileSync(join(config,'engine.json'),JSON.stringify(catalog),{mode:0o600})
-    const child=spawn(process.execPath,[fileURLToPath(new URL('./serve.js',import.meta.url)),...ids],{
+    const child=spawn(process.execPath,[fileURLToPath(new URL('./serve.js',import.meta.url)),...(node.domain==='local-operator'?['--local-edition',node.id,'--expected-head',subject.sha256]:ids)],{
       env:{...nativeEngineEnvironment(process.env,ipc,operator?.publicKey,seconds),
         XDG_CONFIG_HOME:join(ipc,'config'),PARAMETRIC_OPERATOR_CONFIG_HOME:process.env.XDG_CONFIG_HOME||join(homedir(),'.config')},
       stdio:[operator?'pipe':'ignore','pipe','pipe']})
@@ -131,6 +132,8 @@ export function engineControls(profiles) {
               try {
                 const {inspectEngineSelection}=await import('../../areas/A-ai-orchestration/engine-selection.js')
                 const actual=await inspectEngineSelection(ipc)
+                if(node.domain==='local-operator' && (actual.securityAuthority!==node.domain || actual.securityReceipt!==node.receipt ||
+                  actual.securityEdition!==node.id || actual.nativeReadiness!=='qualified' || actual.securityHead?.sha256!==subject.sha256 || actual.securityHead?.revision!==subject.revision))throw Error()
                 const live=actual.reviewMode==='indefinite'
                 if (!actual.executionEnabled || actual.moduleId!==message.module || live!==(seconds==='indefinite')) throw Error()
                 message.reviewPolicy=live?'indefinite (v4)':('finite (v3), presenter '+seconds+'s')

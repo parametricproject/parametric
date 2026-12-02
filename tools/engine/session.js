@@ -17,10 +17,24 @@ export { referenceModule, referenceAgent } from './catalog.js'
 // A managed execution owner has one policy namespace even with many peers.
 const executionOwners=new WeakSet()
 
-export async function startEngine({ application, definitions = [], assignment, workspace, execution, componentOwner }, composeRuntime = createAreaBModuleRuntime) {
+export async function startEngine(options, composeRuntime = createAreaBModuleRuntime) {
+  let hooks
+  try {
+    const session=await startSession(options,composeRuntime,registered=>{hooks=registered})
+    if(!hooks)return session
+    const close=session.close
+    session.close=async()=>{try{await close()}finally{hooks.deregister()}}
+    return session
+  } catch(error) {
+    hooks?.deregister()
+    throw error
+  }
+}
+
+async function startSession({ application, definitions = [], assignment, workspace, execution, componentOwner, localEdition, localHead }, composeRuntime, ownHooks) {
   const stateDirectory=instanceDirectory({create:false})
-  const reader=openAdmission({stateDirectory,owner:componentOwner})
-  let request,stamp,binding,policy
+  const reader=openAdmission({stateDirectory,owner:componentOwner,...(localEdition!==undefined && {requiredDomain:'local-operator'})})
+  let request,stamp,binding,policy,localProvenance
   function check(action){
     if(request)return reader.check({...request,action},stamp)
   }
@@ -32,17 +46,22 @@ export async function startEngine({ application, definitions = [], assignment, w
       executionOwners.add(componentOwner)
     }
     const caller=application && join(application.root,application.descriptor)
-    const [nodes,edition]=caller?relative(engineRoot,caller).split('/'):[]
+    const local=localEdition===undefined?null:reader.resolveLocal(localEdition)
+    const payloadRoot=local?.root??engineRoot
+    const [nodes,edition]=caller?relative(payloadRoot,caller).split('/'):[]
+    if(local && edition!==local.edition)throw Error('ADMISSION_SUBJECT')
     if(nodes!=='nodes' || definitions.length!==1 || assignment?.core_node_id!==componentOwner.id || assignment?.secondary_agent)throw Error('ADMISSION_SUBJECT')
     request={edition,caller,action:'discovery'}
-    stamp=reader.check(request)
-    binding=JSON.parse(installedFile(join(engineRoot,'nodes',edition),'node.json').text)
+    stamp=reader.check(request,localHead??local)
+    if(local)localProvenance={securityAuthority:'local-operator',securityReceipt:local.receipt_sha256,securityEdition:edition,securityHead:{revision:stamp.revision,sha256:stamp.sha256}}
+    binding=JSON.parse(installedFile(join(payloadRoot,'nodes',edition),'node.json').text)
     const agent=definitions[0]
-    if(join(engineRoot,'nodes',edition,binding.application.file)!==caller ||
-       join(engineRoot,'nodes',edition,binding.agent.file)!==join(agent.root,agent.descriptor) ||
+    if(join(payloadRoot,'nodes',edition,binding.application.file)!==caller ||
+       join(payloadRoot,'nodes',edition,binding.agent.file)!==join(agent.root,agent.descriptor) ||
        binding.agent.identity!==assignment.primary_agent.agent_id+'@'+assignment.primary_agent.definition_version)throw Error('ADMISSION_SUBJECT')
     check('import')
   }
+  if(localProvenance)ownHooks(reader.attachDependencies({...request,action:'import'},stamp))
   const agents = loadAgentPackages(definitions, assignment)
   const selected = application && await loadModulePackage(application.root, application.descriptor,
     request ? caller=>reader.check({...request,action:'import',caller},stamp) : undefined)
@@ -81,7 +100,7 @@ export async function startEngine({ application, definitions = [], assignment, w
     }
     const discovery = core.listDiscoverableCapabilities()
     return {
-      status: { ...(policy && {sessionPolicy:'session-ask-block/v1'}), composition: core.status(), module: selected?.manifest.module_id ?? null,
+      status: { ...localProvenance, ...(policy && {sessionPolicy:'session-ask-block/v1'}), composition: core.status(), module: selected?.manifest.module_id ?? null,
         version: selected?.manifest.version ?? null, definitions: [...agents.available.keys()], assignment,
         eligibility: [...agents.available.values()].map(agent => evaluateCapabilityEligibility(agent.definition, discovery)),
         requirements: selected?.requirements, backend: 'not connected', execution: execution ? 'request-bound operator approval' : 'no production approval channel' },
@@ -89,7 +108,10 @@ export async function startEngine({ application, definitions = [], assignment, w
         if(!policy)throw Object.assign(Error('POLICY_UNAVAILABLE'),{code:'POLICY_UNAVAILABLE'})
         return policy.command(frame)
       },
-      refreshPolicy(){return reader.refresh()},
+      refreshPolicy(){
+        const installation=localEdition===undefined?reader:openAdmission({stateDirectory,owner:componentOwner,requiredDomain:'official-pnap'})
+        return installation.refresh()
+      },
       async connect(transport) {
         check('connect')
         const readiness=request && execution ? await reader.qualifyConnection({...request,action:'connect'},stamp) : {}
@@ -111,7 +133,7 @@ export async function startEngine({ application, definitions = [], assignment, w
         return createCordisNorthboundMcp({ areaBRuntime: core, moduleId: selected.manifest.module_id,
           capabilityIds: areaCExecution ? Object.keys(areaCExecution.capabilityPolicies) : selected.catalog.capabilities.map(cap => cap.capability_id),
           capabilityMappings: module.capabilityMappings, schemaDocuments: selected.schemas, serverTransport: transport,
-          sessionInfo: { ...readiness, moduleId: selected.manifest.module_id, primary: assignment?.primary_agent ?? null, executionEnabled: Boolean(execution), ...(execution && {approvalInterface:areaCExecution?.indefiniteReview ? "signed-live-review-v4" : "launcher-terminal-v1"}),
+          sessionInfo: { ...localProvenance, ...readiness, moduleId: selected.manifest.module_id, primary: assignment?.primary_agent ?? null, executionEnabled: Boolean(execution), ...(execution && {approvalInterface:areaCExecution?.indefiniteReview ? "signed-live-review-v4" : "launcher-terminal-v1"}),
             ...(areaCExecution?.indefiniteReview && {reviewMode:"indefinite"}) } })
       },
       async close() { policy?.close();try { await core.shutdown() } finally { await module?.dispose?.() } },

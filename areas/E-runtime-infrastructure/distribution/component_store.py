@@ -752,3 +752,172 @@ def fetch_release(store, tag, pin, media, editions):
         inputs.rename(destination/'media')
         index_file.rename(destination/'component-index.json')
     return index
+
+
+import shutil
+
+
+def stage_local_zip(store, path, *, details=False):
+    """Measure an untrusted package as data. No authority or selection is created."""
+    require(path.is_absolute(), 'Supply an absolute ZIP path')
+    private_dir(store)
+    cache = private_dir(store/'local-staging', create=True)
+    data = limited_file(path, MAX_ARCHIVE)
+    pin = digest(data)
+    with tempfile.TemporaryDirectory(dir=cache) as temporary:
+        media = Path(temporary)/'media'
+        media.mkdir(mode=0o700)
+        (media/pin).write_bytes(data)
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            entries = archive.infolist()
+            require(len(entries) <= 512, 'Too many ZIP members')
+            receipts = [e for e in entries if e.filename.count('/') == 1 and e.filename.endswith('/product.json')]
+            require(len(receipts) == 1 and receipts[0].file_size <= MAX_INDEX, 'Expected one product receipt')
+            raw = archive.read(receipts[0])
+            product = decode(raw)
+            edition = str(product.get('id'))+'@'+str(product.get('version'))
+            envelope = dict(file=safe_name(receipts[0].filename.split('/')[0])+'.zip', bytes=len(data), sha256=pin)
+        record = dict(receipt=digest(raw), productJson=raw.decode(), envelope=envelope)
+        product = node_product(edition, record)
+        retain_envelope(cache, Path(temporary), edition, record)
+    seen = set()
+    binding = None
+    for artifact in product['artifacts']:
+        with archive_members(cache/artifact['sha256'], artifact, cached=True) as members:
+            for name, mode, size, reader in members:
+                require(name not in seen, 'Overlapping component members')
+                seen.add(name)
+                if name == 'node.json':
+                    require(size <= MAX_INDEX, 'Oversized Node binding')
+                    binding = reader.read()
+    require(binding is not None, 'Missing Node binding')
+    definition = decode(binding)
+    caps = definition.get('capabilities')
+    require(definition.get('id') == product['id'] and definition.get('version') == product['version']
+            and isinstance(caps, list) and 0 < len(caps) <= 512
+            and all(isinstance(c, str) and matches(PART, c) for c in caps)
+            and len(set(caps)) == len(caps), 'Invalid Node identity or capability declarations')
+    markers = private_dir(cache/'reviewed-zips', create=True)
+    marker = markers/pin
+    if not marker.exists():
+        with tempfile.NamedTemporaryFile(dir=markers, delete=False) as tmp:
+            tmp.write(pin.encode('ascii'))
+            tmp.flush()
+            os.fchmod(tmp.fileno(), 0o400)
+            os.fsync(tmp.fileno())
+        os.replace(tmp.name, marker)
+        sync_dir(markers)
+    result = dict(edition=edition, receipt=record['receipt'], zip_sha256=pin, binding_sha256=digest(binding),
+                capabilities=caps, authority='local', state='staged')
+
+    if details:
+        sections = {}
+        for key in ('application','agent','panel'):
+            item = definition.get(key)
+            require(isinstance(item,dict) and matches(HASH,item.get('sha256')), 'Invalid binding reference')
+            sections[key] = dict(file=safe_name(item.get('file')),sha256=item['sha256'])
+            if key != 'panel':
+                identity = item.get('identity')
+                require(isinstance(identity,str) and 0 < len(identity) <= 256, 'Invalid package identity')
+                sections[key]['identity'] = identity
+        result['details'] = dict(**sections,artifacts=product['artifacts'],effects=None,native_requirements=None,evidence_sha256=None)
+        evidence = cache/'evidence'
+        if evidence.exists():
+            selector = private_dir(evidence)/(pin+'.selected')
+            if selector.exists():
+                selected = limited_file(selector,64,cached=True).decode('ascii')
+                require(matches(HASH,selected), 'Invalid review input selector')
+                raw = limited_file(evidence/selected, MAX_INDEX, cached=True)
+                require(digest(raw)==selected, 'Review input digest mismatch')
+                supplied = decode(raw)
+                require(supplied.get('product_receipt_sha256')==record['receipt'] and
+                        supplied.get('binding_sha256')==digest(binding), 'Review binding differs')
+                result['details'].update(evidence_sha256=selected, effects={key:row['effects'] for key,row in supplied['catalog'].items()},
+                                         native_requirements=supplied.get('native_requirements'))
+    return result
+
+
+def review_local_zip(store, pin, *, details=True):
+    require(matches(HASH, pin), 'Invalid staged ZIP digest')
+    cache = private_dir(store/'local-staging')
+    markers = private_dir(cache/'reviewed-zips')
+    require(limited_file(markers/pin, 64, cached=True) == pin.encode('ascii'), 'Invalid staging marker')
+    with checked_snapshot(cache/pin, dict(bytes=(cache/pin).lstat().st_size, sha256=pin), cached=True) as snapshot:
+        # Keep verified bytes independent of replacements to the cache path.
+        with tempfile.TemporaryDirectory(dir=cache) as temporary:
+            path = Path(temporary)/'candidate.zip'
+            with path.open('xb') as output:
+                shutil.copyfileobj(snapshot, output)
+            return stage_local_zip(store, path, details=details)
+
+
+def list_local_zips(store):
+    cache = store/'local-staging'
+    if not cache.exists() or not (private_dir(cache)/'reviewed-zips').exists():
+        return {'staged': []}
+    markers = private_dir(cache/'reviewed-zips')
+    return {'staged': [review_local_zip(store, p.name, details=False) for p in sorted(markers.iterdir()) if matches(HASH, p.name)]}
+
+
+def materialize_local_node(objects, record, edition, destination):
+    """Caller holds the maintenance lock and owns a private unpublished generation."""
+    product = node_product(edition, record)
+    target = private_dir(destination)/edition
+    target.mkdir(mode=0o700)
+    for artifact in product['artifacts']:
+        with archive_members(objects/artifact['sha256'], artifact, cached=True) as members:
+            for name, mode, size, reader in members:
+                if Path(name).name == '.gitkeep':
+                    continue
+                require(name != '.product-digest', 'Reserved Node member')
+                member = target/name
+                member.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+                with member.open('xb') as output:
+                    shutil.copyfileobj(reader, output)
+                    require(output.tell() == size, 'Incomplete local Node member')
+                    output.flush()
+                    os.fchmod(output.fileno(), 0o500 if mode & 0o111 else 0o400)
+                    os.fsync(output.fileno())
+    marker = target/'.product-digest'
+    with marker.open('xb') as output:
+        output.write(record['receipt'].encode('ascii'))
+        output.flush()
+        os.fchmod(output.fileno(), 0o400)
+        os.fsync(output.fileno())
+    for parent, dirs, files in os.walk(target, topdown=False):
+        os.chmod(parent, 0o500)
+        sync_dir(parent)
+    sync_dir(destination)
+
+
+def local_evidence(store, path, zip_pin, receipt):
+    require(path.is_absolute(), 'Supply absolute review input path')
+    candidate = review_local_zip(store, zip_pin, details=False)
+    require(receipt == candidate['receipt'], 'Receipt changed since review')
+    raw = limited_file(path, MAX_INDEX)
+    record = decode(raw)
+    require(record.get('product_receipt_sha256') == receipt and
+            record.get('binding_sha256') == candidate['binding_sha256'], 'Review input identifies a different Node')
+    catalog = record.get('catalog')
+    require(isinstance(catalog, dict) and set(catalog) == set(candidate['capabilities']), 'Incomplete review catalog')
+    for name, row in catalog.items():
+        require(isinstance(row, dict) and row.get('operation') == name and row.get('approval') == 'always'
+                and isinstance(row.get('effects'), list) and all(isinstance(e,str) and len(e)<=256 for e in row['effects'])
+                and all(isinstance(row.get(k),dict) for k in ('input_schema','output_schema')), 'Invalid reviewed operation')
+    requirements = record.get('native_requirements')
+    require(requirements is None or isinstance(requirements,list) and len(requirements)<=64 and
+            all(isinstance(v,str) and len(v)<=512 for v in requirements), 'Invalid native requirements')
+    cache = private_dir(store/'local-staging')
+    evidence = private_dir(cache/'evidence',create=True)
+    pin = digest(raw)
+    retain(evidence,io.BytesIO(raw),len(raw),pin)
+    # The content object is immutable. The selector only chooses the input for a
+    # subsequent review. Trust confirmation must compare the displayed digest.
+    with tempfile.NamedTemporaryFile(dir=evidence, delete=False) as temp:
+        temp.write(pin.encode())
+        temp.flush()
+        os.fchmod(temp.fileno(),0o400)
+        os.fsync(temp.fileno())
+    os.replace(temp.name,evidence/(zip_pin+'.selected'))
+    sync_dir(evidence)
+    return dict(evidence_sha256=pin, receipt=receipt, zip_sha256=zip_pin)

@@ -1,0 +1,10 @@
+# Import and test a local development Node
+
+1. After installing the qualified Platform successor, open the normal Launcher. Use component management to import the unsigned FreeCAD dev.6 ZIP. Its SHA-256 is `d53a841516af1db6fd2d1b5478efea91de5c1710a6d75704ade64efcd5ce313d`.
+2. Open **Local Nodes** and review the staged edition. Its product receipt must be `37d6062c034fb1d59373f4db849bd5f9d2892edcb06918dd7ff536204a3f9126`. Attach the supplied receipt-bound review JSON if prompted. Its SHA-256 is `6a0003bce5c5a8f94c409da1d8a5362808f18621065e95071eda008123e0393d`. Review the executable module and setup panel, dependencies, 23 capabilities, declared effects, six native prerequisites and FreeCAD security notice.
+3. Choose **Trust locally** only if you trust the code to run with your account’s privileges. Review and confirm activation, then select the edition marked **Local development — Operator trusted**. Local decisions apply to this installation. Official GIMP and KiCad retain their PNAP provenance.
+4. Open **2 setup**, review the plan, and enroll the pinned AppImage and a dedicated FreeCAD profile. Start FreeCAD in that profile and pair its Robust 0.8.0 workbench. Use **2 live** to verify the connection, then **5 execute** to start the governed session.
+5. Test on a disposable document. Review each request in the independent presenter. For viewport capture, activate the registered document, open the registered sketch in Sketcher edit mode, and keep the 3D viewport visible. Verify the image reaches the requesting client. If the outcome is unknown, preserve the document and invocation and use recovery inspection before further action.
+6. To revoke trust, stop the owned Engine, open **Local Nodes**, review the exact receipt and choose **Remove local trust**. Operational history and unresolved holds remain available for recovery.
+
+Local trust does not grant PNAP admission or authorize an individual operation. The dev.6 security notice discloses the accepted Rust url 2.5.8 dependency exposure.

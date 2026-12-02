@@ -1,4 +1,4 @@
-import {officialReader,requireOfficial} from './official-admission.js'
+import {nodeReader,requireNode} from './official-admission.js'
 import {join} from 'node:path'
 import {spawn} from 'node:child_process'
 import {createHash} from 'node:crypto'
@@ -44,8 +44,8 @@ async function main(){
       (saved && saved!==node?.id && node && installedNodes().has(saved)))
       throw Error('Application selection changed. Return to the Launcher and reconnect.')
     if(node){
-      const reader=officialReader()
-      requireOfficial(node.id,reader)
+      const reader=nodeReader(node)
+      requireNode(node,reader)
       const stamp=reader.check({edition:node.id,action:'connect',caller:fileURLToPath(import.meta.url)},expectedHead)
       expectedHead={revision:stamp.revision,sha256:stamp.sha256}
       reader.check({edition:node.id,action:'connect',caller:join(node.application.root,node.application.descriptor)},expectedHead)
@@ -63,6 +63,8 @@ async function main(){
     throw Error('Engine selection changed. Start the selected Engine and reconnect.')
   if(!selection.executionEnabled)console.log('Discovery session. Governed execution needs 5 execute.')
   if(selection.executionEnabled){
+    if(node?.domain==='local-operator' && (selection.securityAuthority!==node.domain || selection.securityReceipt!==node.receipt))
+      throw Error('The owning Engine could not confirm local trust for this receipt. Reconnect from the Launcher.')
     if(!node || selection.nativeReadiness!=='qualified' || selection.securityEdition!==node.id ||
       selection.securityHead?.revision!==expectedHead.revision || selection.securityHead?.sha256!==expectedHead.sha256)
       throw Error('The owning Engine could not confirm current native readiness. Inspect the selected Node and reconnect.')
